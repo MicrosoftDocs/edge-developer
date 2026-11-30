@@ -5,18 +5,15 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 11/24/2026
+ms.date: 11/30/2026
 ---
 # Expose site actions to AI agents with WebMCP
 
 Use WebMCP to expose a webpage's actions as tools that AI agents can use to complete tasks for end users.  For example, a flight booking site can expose a tool to search for flights.  An agent can then call that tool, instead of finding and operating the site's search controls.
 
-WebMCP is a web API, but it doesn't run an AI model for the site.  Instead, it connects the site's existing functionality to agents that interact with the site through the browser.  This is different from AI web APIs for sites, which run AI models from the site's JavaScript code.  See [AI for the web](./index.md).
-
-[WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposed web standard in the W3C Web Machine Learning Community Group.  The API is experimental, and its design and implementation might change.
-
 **Detailed contents:**
 
+* [Introduction](#introduction)
 * [Benefits of WebMCP](#benefits-of-webmcp)
 * [How WebMCP connects a site and an agent](#how-webmcp-connects-a-site-and-an-agent)
 * [Scope and lifetime of tools](#scope-and-lifetime-of-tools)
@@ -40,9 +37,17 @@ WebMCP is a web API, but it doesn't run an AI model for the site.  Instead, it c
 * [Security best practices for WebMCP tools](#security-best-practices-for-webmcp-tools)
     * [Protect user actions and sessions](#protect-user-actions-and-sessions)
     * [Help agents defend against prompt injection](#help-agents-defend-against-prompt-injection)
-    * [Control data and origin boundaries](#control-data-and-origin-boundaries)
+    * [Control the data and origin boundaries](#control-the-data-and-origin-boundaries)
 * [Send feedback](#send-feedback)
 * [See also](#see-also)
+
+
+<!-- ====================================================================== -->
+## Introduction
+
+WebMCP is a web API, but it doesn't run an AI model for the site.  Instead, WebMCP connects the site's existing functionality to agents that interact with the site through the browser.  This is different from AI web APIs for sites, which run AI models from the site's JavaScript code.  See [AI for the web](./index.md).
+
+[WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposed web standard in the W3C Web Machine Learning Community Group.  The API is experimental, and its design and implementation might change.
 
 
 <!-- ====================================================================== -->
@@ -52,40 +57,40 @@ Without WebMCP, an agent might need to analyze screenshots or HTML and CSS code 
 
 WebMCP provides the following benefits:
 
-* **Reuse existing code:** Expose existing client-side functions or HTML forms as tools.
-* **Describe actions explicitly:** Give each tool a description and structured input parameters, so that the agent doesn't need to infer the action from the page's layout.
+* **Reuse existing code:** Exposes existing client-side functions or HTML forms as tools.
+* **Describe actions explicitly:** Gives each tool a description and structured input parameters, so that the agent doesn't need to infer the action from the page's layout.
 * **Share the page's context:** Tools run in the current webpage and can use the same client-side state as the rest of the page, including the end user's signed-in state.
 * **Keep actions visible:** Tools can update the page, so that the end user and the agent work in the same interface.
 
-WebMCP defines the tools that the site exposes.  It doesn't prevent an agent from interacting with the site's other controls.
+WebMCP defines the tools that the site exposes.  WebMCP doesn't prevent an agent from interacting with the site's other controls.
 
 
 <!-- ====================================================================== -->
 ## How WebMCP connects a site and an agent
 
-WebMCP runs in the browser and connects three parts:
+WebMCP runs in the browser and connects the following parts:
 
-* **The webpage:** Registers tools by using JavaScript or by adding attributes to HTML forms.
-* **Microsoft Edge:** Tracks the registered tools, makes them available to agents, and runs a tool on the page when an agent calls it.
-* **The agent:** Selects a tool and provides input parameters to complete a task for the end user.
+* **The webpage:** WebMCP registers tools by using JavaScript or by adding attributes to HTML forms.
+* **Microsoft Edge:** WebMCP tracks the registered tools, makes them available to agents, and runs a tool on the page when an agent calls it.
+* **The agent:** WebMCP selects a tool and provides input parameters to complete a task for the end user.
 
-The following diagram shows how the agent and webpage communicate through the browser's WebMCP runtime:
+An in-browser AI agent communicates with the webpage's HTML UI and JavaScript tools through the browser's WebMCP runtime, as follows:
 
-![An in-browser AI agent communicates with the webpage's HTML UI and JavaScript tools through the WebMCP runtime.](./webmcp-images/architecture.png)
+![Diagram: Communicating through the WebMCP runtime](./webmcp-images/architecture.png)
 
-An agent can be built into the browser, provided by a browser extension, or hosted in a webpage, such as a chat widget.  By default, an in-page agent can access tools from its own origin, not tools from other origins.
+An agent can be built into the browser, provided by a browser extension, or hosted in a webpage, such as a chat widget.  By default, an in-page agent can access tools from its own origin, but cannot access tools from other origins.
 
-Registering tools doesn't install or configure an agent.  To test the tools with an agent, use [WebMCP Explorer](#test-end-to-end-agent-interactions-with-webmcp-explorer), as described below.
+Registering tools doesn't install or configure an agent.  To test the tools with an agent, use WebMCP Explorer; see [WebMCP Explorer](#test-end-to-end-agent-interactions-with-webmcp-explorer), below.
 
 
 <!-- ====================================================================== -->
 ## Scope and lifetime of tools
 
-WebMCP tools belong to the webpage that registers them:
+WebMCP tools belong to the webpage that registers them.
 
 * Tools are scoped to the registering document, so each new page must register its own tools.
 * A page can update its registered tools when its application state changes.  For example, a single-page application can register and unregister tools when the displayed content changes.
-* Tools have the same access as the page's other client-side code.  They don't bypass the site's authentication or authorization checks.
+* Tools have the same access as the page's other client-side code.  Tools don't bypass the site's authentication or authorization checks.
 * WebMCP requires a secure context, such as HTTPS or localhost.
 * By default, cross-origin iframes can't register tools.  To delegate the `tools` Permissions Policy feature to an iframe, add `allow="tools"` to that iframe.
 
@@ -95,7 +100,7 @@ Only delegate access to trusted embedded content.  The iframe permission doesn't
 <!-- ====================================================================== -->
 ## Availability of WebMCP
 
-WebMCP is available for testing in Microsoft Edge version 159 or later:
+WebMCP is available for testing in Microsoft Edge version 159 or later.
 
 * For local development, enable the **WebMCP for testing** flag on the development device.
 * For a live site, register for the WebMCP origin trial and add its token to the site.
@@ -122,19 +127,23 @@ To enable WebMCP on a development device:
 
    ![The edge://flags page with WebMCP for testing set to Enabled and the Restart button available.](./webmcp-images/flag.png)
 
-1. Restart Microsoft Edge.
+   In the lower right, the **Restart** button appears.
 
-This flag enables WebMCP only on the device where the flag is set.  To enable WebMCP for end users of a live site, see [Enable WebMCP on your live site by registering for the WebMCP origin trial](#enable-webmcp-on-your-live-site-by-registering-for-the-webmcp-origin-trial), below.
+1. Click the **Restart** button.
+
+   Microsoft Edge restarts.
+
+The **WebMCP for testing** flag enables WebMCP only on the device on which the flag is set.  To enable WebMCP for end users of a live site, see [Enable WebMCP on your live site by registering for the WebMCP origin trial](#enable-webmcp-on-your-live-site-by-registering-for-the-webmcp-origin-trial), below.
 
 
 <!-- ====================================================================== -->
 ## Enable WebMCP on your live site by registering for the WebMCP origin trial
 
-An origin trial enables WebMCP on registered sites without requiring end users to set the testing flag.
+An origin trial enables WebMCP on registered sites, without requiring end users to set the **WebMCP for testing** flag.
 
-To register a site:
+To register a site for the WebMCP origin trial:
 
-1. Go to [Microsoft Edge Origin Trials](https://developer.microsoft.com/microsoft-edge/origin-trials).
+1. Go to [Microsoft Edge Origin Trials](https://developer.microsoft.com/microsoft-edge/origin-trials), in a new tab or window.
 
 1. Select the [WebMCP](https://developer.microsoft.com/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a) trial.
 
@@ -146,13 +155,18 @@ To register a site:
 
 1. In the **Domain** text box, enter a domain URL, such as `https://example.com`, or a subdomain URL, such as `https://beta.example.com`.  Don't include a path or query parameters.
 
-1. Set the **Enable token for subdomains?** toggle.  Turn it on to include the domain's subdomains, or leave it off to register only the specified domain or subdomain.
+1. Set the **Enable token for subdomains?** toggle.
+
+   * To include the domain's subdomains, turn on the toggle.
+   * To register only the specified domain or subdomain, turn off the toggle.
 
 1. Click the **Submit** button.
 
    The generated token appears in the **Registrations** section.
 
-1. Click the **Copy** button to copy the token.
+1. Click the **Copy** button.
+
+   The token is copied into the copy/paste buffer.
 
 1. Add the following tag to the `<head>` of each page that uses WebMCP, replacing `EXAMPLE_TOKEN` with the token:
 
@@ -166,7 +180,7 @@ To register a site:
    Origin-Trial: EXAMPLE_TOKEN
    ```
 
-When a supported version of Microsoft Edge finds a valid token, it enables WebMCP for that page.
+When a supported version of Microsoft Edge finds a valid token, Microsoft Edge enables WebMCP for that page.
 
 These registration steps follow [Registering for an origin trial](../origin-trials/index.md#registering-for-an-origin-trial).  For token configuration, expiration, and renewal, see [Test experimental APIs and features by using origin trials](../origin-trials/index.md).
 
@@ -174,39 +188,55 @@ These registration steps follow [Registering for an origin trial](../origin-tria
 <!-- ====================================================================== -->
 ## Inspect and debug tools in DevTools
 
-You can inspect, debug, and manually run WebMCP tools directly in Microsoft Edge DevTools, without installing an extension or configuring an LLM provider:
+You can inspect, debug, and manually run WebMCP tools directly in Microsoft Edge DevTools, without installing an extension or configuring an LLM provider.
 
-1. Open a webpage that uses WebMCP, such as [Idea Board - Imperative WebMCP API Playground](https://microsoftedge.github.io/webmcp-labs/idea-board/).
+To inspect and debug tools in DevTools:
 
-1. Open DevTools by pressing **F12** or **Ctrl+Shift+I** (Windows, Linux) or **Command+Option+I** (macOS).
+1. Open a webpage that uses WebMCP, such as [Idea Board - Imperative WebMCP API Playground](https://microsoftedge.github.io/webmcp-labs/idea-board/), in a new tab or window.
 
-1. In DevTools, on the **Activity Bar**, select the **Application** tab.  If that tab isn't visible, click the **More tools** (![More tools icon](./webmcp-images/more-tools-icon.png)) button, and then click **Application**.
+1. Right-click the page, and then select **Inspect**.
 
-1. On the left, click **WebMCP**.
+   Or, press any of the following keys:
+   * **F12**
+   * **Ctrl+Shift+I** (Windows, Linux)
+   * **Command+Option+I** (macOS)
 
-   **Tool activity** is displayed at the top, showing which tools have been invoked, and **Available tools** is displayed below, showing which tools are currently registered on the page:
+   DevTools opens.
 
-   ![Microsoft Edge DevTools with the Application tool and the WebMCP pane open, showing the list of available tools.](./webmcp-images/devtools-webmcp.png)
+1. In DevTools, on the **Activity Bar**, select the ![Application icon](./webmcp-images/application-icon.png) **Application** tab.  If that tab isn't visible, click the **More tools** (![More tools icon](./webmcp-images/more-tools-icon.png)) button, and then click **Application**.
 
-   All currently registered tools are displayed under **Available tools**, whether they are declarative or imperative tools.
+   The **Application** tool is displayed.
 
-1. Under **Available tools**, select a tool such as **add-sticky**.
+1. In the outline on the left, select **Application** > **WebMCP**.
 
-1. Review the selected tool's details in the **Details** pane.
+   The **Application** > **WebMCP** page is displayed, including the following sections:
+   * **Tool activity** - Lists the available tools (tools that have been invoked).
+   * **Available tools** - Lists the tools that are currently registered on the page, including both declarative and imperative tools.
 
-1. To run the selected tool, enter the required input parameters in the **Run tool** pane, and then click the **Run tool** button.
+   ![The Application > WebMCP page](./webmcp-images/devtools-webmcp.png)
 
-   The webpage runs its `add-sticky` tool, and a new sticky note appears in the demo page, containing the text you entered in the input parameters.
+1. In the **Available tools** section, select a tool, such as **add-sticky**.
 
-   In the **WebMCP** pane, in the **Tool activity** section at the top, the list is updated to show the latest tool call.
+   Next to the tool name, the **Details** pane is displayed, showing details about the tool.
 
-   ![Microsoft Edge DevTools showing the WebMCP pane, with the details of the add-sticky tool.](./webmcp-images/devtools-webmcp-run-tool.png)
+1. To run the selected tool: In the **Run tool** section of the **Details** pane, enter the required input parameters, and then click the **Run tool** button.
+
+   The webpage runs the tool, such as the `add-sticky` tool.  In this example, a new sticky note appears in the demo page, containing the text that you entered in the input parameters.
+
+   In the **WebMCP** pane, in the **Tool activity** section at the top, the list is updated to show the latest tool call.  The **WebMCP** pane shows the details of the `add-sticky` tool:
+
+   ![Details of the `add-sticky` tool](./webmcp-images/devtools-webmcp-run-tool.png)
+
+<!-- todo: after DevTools MCP docs published, link to it
+See also:
+* [DevTools MCP docs] (url)
+-->
 
 
 <!-- ====================================================================== -->
 ## Test end-to-end agent interactions with WebMCP Explorer
 
-To test how an LLM actually discovers, selects, and chains your tools in an end-to-end agentic loop, use WebMCP Explorer.  WebMCP Explorer is a browser extension that provides an agent powered by your configured large language model (LLM) provider, along with a view for inspecting and running tools.
+To test how an LLM actually discovers, selects, and chains your tools in an end-to-end agentic loop, use WebMCP Explorer.  WebMCP Explorer is a browser extension that provides an agent that's powered by your configured large language model (LLM) provider, along with a view for inspecting and running tools.
 
 Use WebMCP Explorer only on sites that you own, control, or trust.  The extension sends the page's tool descriptions and results to the configured model as-is.  A page could use that content to manipulate the model.  Don't use sensitive data in test prompts or tool results.
 
@@ -220,43 +250,49 @@ To install WebMCP Explorer:
    git clone https://github.com/MicrosoftEdge/webmcp-labs.git
    ```
 
-1. In Microsoft Edge, go to `edge://extensions` in a new tab or window.
+1. In Microsoft Edge, go to `edge://extensions`, in a new tab or window.
 
 1. In the sidebar, turn on **Developer mode**.
 
 1. Click the **Load unpacked** button.
 
-1. In the file explorer, go to the cloned repo, and then select the `webmcp-labs\webmcp-explorer\dist` directory.
+1. In the file explorer, go to the cloned repo, and then select the `webmcp-labs\webmcp-explorer\dist` directory.<!-- todo: ", and then click the OK button."? -->
 
-   The WebMCP Explorer extension is displayed in the list of installed extensions.
+   In the `edge://extensions` page, the WebMCP Explorer extension is displayed in the list of installed extensions:
 
-   ![The edge://extensions page, showing the WebMCP Explorer extension.](./webmcp-images/install-webmcp-explorer.png)
+   ![The WebMCP Explorer extension, listed as installed](./webmcp-images/install-webmcp-explorer.png)
 
-1. Click the WebMCP Explorer extension icon to open its side panel.  If the icon isn't visible in the toolbar, click **Extensions**, and then click **WebMCP Explorer**.
+1. Click the WebMCP Explorer extension icon.  If the icon isn't visible in the toolbar, click **Extensions**, and then click **WebMCP Explorer**.
+
+   The WebMCP Explorer's side panel opens.
 
 To configure the model provider and run the demo:
 
-1. In the WebMCP Explorer side panel, click **Config**.
+1. In the WebMCP Explorer side panel, click **Config**.<!-- todo: button, or link? -->
 
-1. Under **Provider**, select an LLM provider, and then enter the required connection details.  The model must support tool calling.  For provider-specific instructions, see [Provider setup](https://github.com/MicrosoftEdge/webmcp-labs/blob/main/webmcp-explorer/README.md#provider-setup) in _WebMCP Explorer_.
+1. Under **Provider**, select an LLM provider, and then enter the required connection details.
 
-1. Save the settings, and then click **Test Connection** to check the connection.
+   The model must support tool calling.  For provider-specific instructions, see [Provider setup](https://github.com/MicrosoftEdge/webmcp-labs/blob/main/webmcp-explorer/README.md#provider-setup) in _WebMCP Explorer_.
 
-   ![The WebMCP Explorer sidebar, showing the Provider configuration screen.](./webmcp-images/llm-provider-config.png)
+1. Save the settings, and then click **Test Connection**.<!-- todo: the Foo button, or link? -->
+
+   In the WebMCP Explorer sidebar<!-- todo: above, says "side panel" -->, the **Provider configuration** screen is displayed:
+
+   ![The Provider configuration screen](./webmcp-images/llm-provider-config.png)
 
 1. In a new tab, go to the [Contoso Pizza](https://microsoftedge.github.io/webmcp-labs/pizza-order/) demo.
 
-1. In the WebMCP Explorer side panel, click **Agent**.
+1. In the WebMCP Explorer side panel, click **Agent**.<!-- todo: the Foo button, or link? -->
 
 1. In the **Goal** text box, enter `Order pepperoni pizza for a party of 10, deliver to 123 main road`, and then press **Enter**.
 
-   The extension uses the configured model and the page's WebMCP tools to complete the goal.
+   The extension uses the configured model and the page's WebMCP tools to complete the goal:
 
    ![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open. The agent tab is selected and WebMCP is using tools on the site.](./webmcp-images/webmcp-running.png)
 
-To inspect a site's tools without running a complete agent task, use the **Tools** tab.  This tab lists the tools on the current page and lets you run a tool with custom JSON input.
+To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, the **WebMCP Explorer** sidebar opens, with the **Tools** tab selected, listing the currently registered tools:
 
-![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open and the Tools tab selected, showing the currently registered tools.](./webmcp-images/explorer-tools-tab.png)
+![The WebMCP Explorer sidebar](./webmcp-images/explorer-tools-tab.png)
 
 To update the extension, pull the latest changes in the cloned repo, and then reload the extension at `edge://extensions`.
 
@@ -266,17 +302,17 @@ To update the extension, pull the latest changes in the cloned repo, and then re
 
 If you use an AI coding tool to build your site, [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) can help that tool define WebMCP tools for you.  Modern Web Guidance is a set of skills that provides current web platform guidance and browser compatibility information to AI coding tools.
 
-WebMCP is currently in origin trial.  Modern Web Guidance doesn't provide guidance for origin-trial features by default, so installing the skills isn't enough to access its WebMCP guides.
+WebMCP is currently in origin trial.  By default, Modern Web Guidance doesn't provide guidance for origin-trial features, so installing the skills isn't enough to access its WebMCP guides.
 
 To install Modern Web Guidance and enable its WebMCP guidance:
 
-1. In a terminal, run the following command and follow the installation prompts:
+1. In a terminal, run the following command, and then follow the installation prompts:
 
    ```console
    npx modern-web-guidance@latest install
    ```
 
-   For other installation methods, see [Installation](https://developer.chrome.com/docs/modern-web-guidance/get-started#installation).
+   For other installation methods, see [Installation](https://developer.chrome.com/docs/modern-web-guidance/get-started#installation) in _Get started with Modern Web Guidance_.
 
 1. From the site's project root directory, enable guidance for origin-trial features:
 
@@ -284,9 +320,10 @@ To install Modern Web Guidance and enable its WebMCP guidance:
    npx modern-web-guidance@latest set-allow-origin-trials
    ```
 
-   For more information, see [Enable guidance for features in origin trial](https://developer.chrome.com/docs/modern-web-guidance/get-started#enable_guidance_for_features_in_origin_trial).
+This opt-in enables guidance for the AI coding tool only.  This opt-in doesn't enable WebMCP in Microsoft Edge or register the site for the origin trial.
 
-This opt-in enables guidance for the AI coding tool only.  It doesn't enable WebMCP in Microsoft Edge or register the site for the origin trial.
+See also:
+* [Enable guidance for features in origin trial](https://developer.chrome.com/docs/modern-web-guidance/get-started#enable_guidance_for_features_in_origin_trial) in _Get started with Modern Web Guidance_.
 
 
 <!-- ====================================================================== -->
@@ -350,7 +387,7 @@ if ("modelContext" in document) {
 }
 ```
 
-This example assumes that `getAndDisplayFlights()` validates the search criteria and passes the `signal` to its network requests.  Define the function in the site's code before registering the tool.  Use the snippet in a JavaScript module or an asynchronous function, because it uses `await`.
+This example assumes that `getAndDisplayFlights()` validates the search criteria and passes the `signal` to its network requests.  Before registering the tool, define the function in the site's code.  Use the snippet in a JavaScript module or an asynchronous function, because it uses `await`.
 
 The tool definition includes the following properties:
 
@@ -359,12 +396,12 @@ The tool definition includes the following properties:
 | `name` | Yes | A unique tool name, from 1 to 128 characters.  Use ASCII letters, digits, underscores (`_`), hyphens (`-`), or dots (`.`). |
 | `title` | No | A short label that the browser can display in its UI.  Localize the label for the end user's language. |
 | `description` | Yes | A description of what the tool does. |
-| `inputSchema` | No | A JSON Schema object that describes the input parameters.  Omit this property if the tool takes no input. |
-| `outputSchema` | No | A JSON Schema object that describes the structure of the tool's return value.  Useful for tools that return structured data or IDs for follow-up calls; omit it for simple actions to save context tokens. |
-| `execute` | Yes | A synchronous or asynchronous function that runs the action.  It receives the input parameters and an execution options object that contains a `signal`.  The result is serialized as JSON and returned to the agent. |
-| `annotations` | No | Hints about the tool's behavior, as described below. |
+| `inputSchema` | No | A JSON Schema object that describes the input parameters.  If the tool doesn't take any input, omit this property. |
+| `outputSchema` | No | A JSON Schema object that describes the structure of the tool's return value.  Use this for tools that return structured data or IDs for follow-up calls.  For simple actions, to conserve context tokens, omit this. |
+| `execute` | Yes | A synchronous or asynchronous function that runs the action.  The function receives the input parameters and receives an execution options object that contains a `signal`.  The result is serialized as JSON and returned to the agent. |
+| `annotations` | No | Hints about the tool's behavior.  See [Describe tool behavior with annotations](#describe-tool-behavior-with-annotations), below. |
 
-Treat tool input as untrusted.  A schema describes the input but doesn't replace validation in the tool or on the server.  For more information, see [Security best practices for WebMCP tools](#security-best-practices-for-webmcp-tools), below.
+Treat tool input as untrusted.  A schema describes the input, but doesn't replace validation in the tool or on the server.  See [Security best practices for WebMCP tools](#security-best-practices-for-webmcp-tools), below.
 
 For the current API definition, see [WebMCP](https://webmachinelearning.github.io/webmcp/).
 
@@ -372,22 +409,22 @@ For the current API definition, see [WebMCP](https://webmachinelearning.github.i
 <!-- ------------------------------ -->
 ### Describe tool behavior with annotations
 
-Use the tool's `annotations` property to give agents hints about its behavior:
+Use the tool's `annotations` property to give agents hints about the tool's behavior.
 
-| Annotation | Set to `true` when |
+| Annotation | When to set the annotation to `true` |
 |---|---|
-| `readOnlyHint` | The tool only reads data and doesn't modify it. |
+| `readOnlyHint` | The tool only reads data but doesn't modify data. |
 | `untrustedContentHint` | The tool returns content that the site doesn't control, such as end-user reviews. |
 | `consequentialHint` | The tool has significant real-world or irreversible effects, such as booking a flight, sending money, or deleting data. |
-| `debugging` | The tool is intended for debugging or developer tooling, rather than end users. |
+| `debugging` | The tool is intended for debugging or developer tooling, rather than for end users. |
 
-These hints default to `false`.  An agent can use them to decide whether to request confirmation or handle output with extra care.  They aren't security controls, and they don't replace permission checks or confirmation in the site.
+These hints default to `false`.  An agent can use these hints to decide whether to request confirmation or handle the output with extra care.  These hints aren't security controls, and they don't replace permission checks or confirmation in the site.
 
 
 <!-- ------------------------------ -->
 ### Unregister a JavaScript tool
 
-To unregister a tool later, pass an `AbortSignal` in the second argument to `registerTool()`.  Then call the corresponding controller's `abort()` method:
+To unregister a tool, pass an `AbortSignal` in the second argument to `registerTool()`, and then call the corresponding controller's `abort()` method:
 
 ```javascript
 const registrationController = new AbortController();
@@ -403,7 +440,9 @@ await document.modelContext.registerTool({
 registrationController.abort();
 ```
 
-Unregister the previous tool before registering another tool with the same name.  Unregistering a tool doesn't cancel an execution that's already running.
+Before registering another tool that has the same name, unregister the previous tool.
+
+Unregistering a tool doesn't cancel an execution that's already running.
 
 
 <!-- ------------------------------ -->
@@ -411,12 +450,12 @@ Unregister the previous tool before registering another tool with the same name.
 
 The browser passes an execution options object to the tool's `execute` function.  When an agent cancels a tool call, the browser aborts the object's `signal`.
 
-Pass this signal to long-running work, such as `fetch()` calls.  The flight search example above passes the signal to `getAndDisplayFlights()` so that the function can cancel its network requests.
+Pass this signal to long-running work, such as `fetch()` calls.  The above flight search example passes the signal to `getAndDisplayFlights()`, so that the function can cancel its network requests.
 
 WebMCP uses signals for two different purposes:
 
-* **Registration signal:** The site creates this signal and passes it to `registerTool()`.  Aborting it unregisters the tool.
-* **Execution signal:** The browser creates this signal and passes it to `execute()`.  Aborting it cancels a tool call, not the tool's registration.
+* **Registration signal:** The site creates this signal and then passes the signal to `registerTool()`.  Aborting the tool call unregisters the tool.
+* **Execution signal:** The browser creates this signal and then passes the signal to `execute()`.  Aborting the tool call cancels a tool call, not the tool's registration.
 
 After cancellation, the agent doesn't receive the tool's return value.  Cancellation doesn't undo work that's already completed.  For a payment, booking, or other irreversible action, check `signal.aborted` before committing the action, and keep the site's normal confirmation and server-side checks.
 
@@ -432,7 +471,9 @@ await document.modelContext.registerTool(toolDefinition, {
 });
 ```
 
-An in-page agent can discover available tools with `document.modelContext.getTools()`, execute a tool with `executeTool()`, and listen for changes with the `toolchange` event.  Cross-origin tools are included only when both sides opt in: the registering page lists the caller in `exposedTo`, and the caller requests that origin in `fromOrigins`:
+An in-page agent can discover available tools with `document.modelContext.getTools()`, execute a tool with `executeTool()`, and listen for changes with the `toolchange` event.
+
+Cross-origin tools are included only when both sides opt in; only when the registering page lists the caller in `exposedTo`, and the caller requests that origin in `fromOrigins`.
 
 ```javascript
 // Retrieve same-origin tools and opted-in tools from a partner origin:
@@ -454,9 +495,9 @@ document.modelContext.addEventListener("toolchange", () => {
 });
 ```
 
-Pass a `Tool` object returned by `getTools()` to `executeTool()`.  If that registration is removed, `executeTool()` rejects with `NotFoundError` and you must call `getTools()` again.
+Pass a `Tool` object that's returned by `getTools()` to `executeTool()`.  If that registration is removed, `executeTool()` rejects <!-- todo: the foo --> with `NotFoundError`, and you must call `getTools()` again.
 
-Only expose tools to origins that you trust to read user data or take actions on behalf of the end user.
+Only expose tools to origins that you trust to read user data, or that you trust to take actions on behalf of the end user.
 
 
 <!-- ====================================================================== -->
@@ -495,7 +536,7 @@ Use the declarative API to expose an existing HTML form.  Add `toolname` and `to
 </form>
 ```
 
-The example assumes that the site handles flight searches at `/search`.  Browsers that don't support WebMCP ignore the tool attributes and use the form normally.
+The example assumes that the site handles flight searches at `/search`.  Browsers that don't support WebMCP ignore the tool attributes, and use the form normally.
 
 The declarative API supports these attributes:
 
@@ -518,7 +559,9 @@ Microsoft Edge generates a tool input schema from the form's controls:
 * The `required` attribute identifies required parameters.
 * A `<select>` element's option values provide the allowed values.
 
-The complete schema generation rules are still evolving.  Use the **WebMCP** pane in DevTools (or the **Tools** tab in WebMCP Explorer) to inspect how Microsoft Edge exposes the form.  To unregister a declarative tool, remove the `toolname` or `tooldescription` attribute from the `<form>` element.
+To inspect how Microsoft Edge exposes the form, use the **WebMCP** pane in DevTools, or the **Tools** tab in WebMCP Explorer.
+
+To unregister a declarative tool, remove the `toolname` or `tooldescription` attribute from the `<form>` element.
 
 
 <!-- ------------------------------ -->
@@ -526,7 +569,7 @@ The complete schema generation rules are still evolving.  Use the **WebMCP** pan
 
 When an agent invokes a declarative tool, Microsoft Edge fills the form with the agent's input values.
 
-By default, Edge focuses the submit button so the end user can review and submit the form.  To submit automatically instead, add the boolean `toolautosubmit` attribute:
+By default, Microsoft Edge focuses the submit button<!-- todo: puts focus on the **Submit** buttton? -->, so that the end user can review and submit the form.  To submit the form automatically instead, add the boolean `toolautosubmit` attribute:
 
 ```html
 <form toolname="search-flights"
@@ -540,7 +583,7 @@ By default, Edge focuses the submit button so the end user can review and submit
 
 Don't use automatic submission as a replacement for confirmation of a purchase, payment, or other consequential action.
 
-While the tool is active, its form matches the `:tool-form-active` CSS pseudo-class, and its submit button matches `:tool-submit-active`.  Use these pseudo-classes to highlight the form:
+While the tool is active, its form matches the `:tool-form-active` CSS pseudo-class, and its submit button matches `:tool-submit-active`.  Use these pseudo-classes to highlight the form, as follows:
 
 ```css
 form:tool-form-active {
@@ -573,9 +616,9 @@ The declarative API adds two members to `SubmitEvent`:
 | Member | Description |
 |---|---|
 | `agentInvoked` | A boolean that indicates whether an agent triggered the form submission. |
-| `respondWith()` | A method that accepts a promise for the tool's return value.  Call `preventDefault()` before calling this method. |
+| `respondWith()` | A method that accepts a promise for the tool's return value.  Before calling this method, first call `preventDefault()`. |
 
-If the form already handles submission in JavaScript, reuse that handler to return results to the agent.  For example, the following handler uses the same `getAndDisplayFlights()` function as the JavaScript tool:
+If the form already handles form submission via JavaScript, reuse that handler to return results to the agent.  For example, the following handler uses the same `getAndDisplayFlights()` function as the JavaScript tool:
 
 ```javascript
 const form = document.querySelector('form[toolname="search-flights"]');
@@ -594,7 +637,7 @@ form.addEventListener("submit", event => {
 
 This example assumes that `getAndDisplayFlights()` validates the input, displays results or errors on the page, and returns a promise for a JSON-serializable result.  If the search fails, the function must reject the promise instead of reporting success.
 
-For an end-user submission, the handler leaves the form's normal submission behavior unchanged.  For an agent submission, it prevents navigation and returns the function's result to the agent.
+For an end-user submission, the handler leaves the form's normal submission behavior unchanged.  For an agent submission, the handler prevents navigation, and returns the function's result to the agent.
 
 The design of responses from forms that navigate to another page is still under discussion.  See [Getting the form response to the agent](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md#getting-the-form-response-to-the-agent) in _WebMCP declarative API_.
 
@@ -602,34 +645,42 @@ The design of responses from forms that navigate to another page is still under 
 <!-- ====================================================================== -->
 ## Security best practices for WebMCP tools
 
-Tools run with the page's client-side access, so an agent can trigger actions in the end user's signed-in session.  Treat every tool call as untrusted input, because an agent calling your tool could be influenced by prompt injection from another webpage or untrusted content.
+A tool runs using the page's client-side access, so that an agent can trigger actions in the end user's signed-in session.
+
+Treat every tool call as untrusted input, because an agent calling your tool could be influenced by prompt injection from another webpage or untrusted content.
 
 
 <!-- ------------------------------ -->
 ### Protect user actions and sessions
 
-* Don't register tools for actions that aren't available to the end user in the current page or authentication state.
-* Validate all tool inputs in both client-side code and server-side handlers, and keep all existing authentication and authorization checks.
-* Set `consequentialHint: true` on JavaScript tools that execute high-stakes or irreversible actions so the browser or agent can request user confirmation.  Because annotations are advisory hints, require server-side verification for the highest-risk actions.
-* Enforce rate limits, make mutating tools idempotent or bound to fresh state tokens, and check `signal.aborted` before committing irreversible work.
+* Don't register tools for actions that aren't available to the end user in the current page or in the current authentication state.
+* Validate all tool inputs in both client-side code and server-side handlers.
+   * Keep all existing authentication and authorization checks.
+* Set `consequentialHint: true` on JavaScript tools that execute high-stakes or irreversible actions, so that the browser or agent can request user confirmation.
+   * For the highest-risk actions, require server-side verification, because annotations are merely advisory hints.
+* Before committing irreversible work:
+   * Enforce rate limits.
+   * Make mutating tools idempotent or bound to fresh state tokens.
+   * Check `signal.aborted`.
 
 
 <!-- ------------------------------ -->
 ### Help agents defend against prompt injection
 
-While the agent is responsible for defending against prompt injection, your site can reduce the attack surface:
+The agent is responsible for defending against prompt injection.  Your site can also reduce the attack surface, as follows:
 
 * Don't interpolate user-generated or untrusted content into tool names, descriptions (`description` or `tooldescription`), or parameter descriptions.
-* Return structured data with only the fields needed, rather than raw HTML or large freeform text blocks that can carry hidden instructions or unrelated user-generated content.
-* Set `untrustedContentHint: true` when a tool returns user-generated or external content, without relying on the hint alone to prevent prompt injection.
+* Return structured data that includes only the fields that are needed, rather than returning raw HTML or large freeform text blocks, which can carry hidden instructions or unrelated user-generated content.
+* To prevent prompt injection, when a tool returns user-generated or external content, set `untrustedContentHint: true`, rather than relying on the hint alone.
 
 
 <!-- ------------------------------ -->
-### Control data and origin boundaries
+### Control the data and origin boundaries
 
-* Request only the input parameters the tool actually needs, and return only the information the agent needs (tool results can be sent to the agent's model provider).
-* Only expose tools via `exposedTo` or delegate `allow="tools"` to origins you trust to read that user data or act on the user's behalf.  Browser extensions with host permissions can still inspect and invoke a page's tools.
-* Don't expose `debugging: true` tools or sensitive internal actions in production unless they're needed and protected by suitable access controls.
+* Request only the input parameters that the tool actually needs.
+* Return only the information that the agent needs.  Tool results can be sent to the agent's model provider.
+* Only expose tools via `exposedTo` or delegate `allow="tools"` to origins that you trust to read that user data or act on the user's behalf.  Browser extensions that have host permissions can still inspect and invoke a page's tools.
+* Don't expose `debugging: true` tools or sensitive internal actions in production, unless they are needed and are protected by suitable access controls.
 
 For the community's current discussion, see [Security and Privacy Considerations](https://github.com/webmachinelearning/webmcp#security-and-privacy-considerations) in the _WebMCP_ repo.
 
@@ -647,10 +698,21 @@ For issues with WebMCP Explorer or the demos, use the [Issues](https://github.co
 <!-- ====================================================================== -->
 ## See also
 
+* [Test experimental APIs and features by using origin trials](../origin-trials/index.md)
+* [Let agents inspect your site and WebView2 app with Chrome DevTools MCP](./devtools-mcp-server.md)
+
+GitHub:
 * [WebMCP](https://webmachinelearning.github.io/webmcp/) specification.
-* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md).
-* [WebMCP Labs](https://github.com/MicrosoftEdge/webmcp-labs).
-* [Test experimental APIs and features by using origin trials](../origin-trials/index.md).
-* [Let agents inspect your site and WebView2 app with Chrome DevTools MCP](./devtools-mcp-server.md).
-* [webmcp-types](https://www.npmjs.com/package/webmcp-types) on npm, for TypeScript typings.
-* Experimental framework integrations: [React (`use-webmcp-tool`)](https://www.npmjs.com/package/use-webmcp-tool), [Angular](https://angular.dev/ai/webmcp), and [Vue (`useWebMCP`)](https://vueuse.org/core/usewebmcp).
+* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md)
+* [WebMCP Labs](https://github.com/MicrosoftEdge/webmcp-labs)
+
+NPM or Angular:
+* [webmcp-types](https://www.npmjs.com/package/webmcp-types) - TypeScript typings.
+* Experimental framework integrations:
+   * [React (`use-webmcp-tool`)](https://www.npmjs.com/package/use-webmcp-tool)
+   * [Angular](https://angular.dev/ai/webmcp)
+   * [Vue (`useWebMCP`)](https://vueuse.org/core/usewebmcp)
+
+<!-- todo: after DevTools MCP docs published, link to it
+* [DevTools MCP docs] (url)
+-->
