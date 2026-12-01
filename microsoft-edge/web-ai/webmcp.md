@@ -264,11 +264,11 @@ To install WebMCP Explorer:
 
 1. Click the WebMCP Explorer extension icon.  If the icon isn't visible in the toolbar, click **Extensions**, and then click **WebMCP Explorer**.
 
-   The WebMCP Explorer's side panel opens.
+   WebMCP Explorer appears in the Microsoft Edge sidebar
 
 To configure the model provider and run the demo:
 
-1. In the WebMCP Explorer side panel, click **Config**.<!-- todo: button, or link? -->
+1. In WebMCP Explorer, click the **Config** tab.
 
 1. Under **Provider**, select an LLM provider, and then enter the required connection details.
 
@@ -276,13 +276,13 @@ To configure the model provider and run the demo:
 
 1. Save the settings, and then click the **Test Connection** button.
 
-   In the WebMCP Explorer sidebar<!-- todo: above, says "side panel" -->, the **Provider configuration** screen is displayed:
+   In WebMCP Explorer, the **Provider configuration** screen is displayed:
 
    ![The Provider configuration screen](./webmcp-images/llm-provider-config.png)
 
 1. In a new tab, go to the [Contoso Pizza](https://microsoftedge.github.io/webmcp-labs/pizza-order/) demo.
 
-1. In the WebMCP Explorer side panel, click **Agent**.<!-- todo: the Foo button, or link? -->
+1. In WebMCP Explorer, click the **Agent** tab.
 
 1. In the **Goal** text box, enter `Order pepperoni pizza for a party of 10, deliver to 123 main road`, and then press **Enter**.
 
@@ -290,7 +290,7 @@ To configure the model provider and run the demo:
 
    ![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open. The agent tab is selected and WebMCP is using tools on the site.](./webmcp-images/webmcp-running.png)
 
-To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, the **WebMCP Explorer** sidebar opens, with the **Tools** tab selected, listing the currently registered tools:
+To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, with the **WebMCP Explorer** extension displayed in the Microsoft Edge sidebar, select the **Tools** tab to display the currently registered `browse` and `create-order` tools:
 
 ![The WebMCP Explorer sidebar](./webmcp-images/explorer-tools-tab.png)
 
