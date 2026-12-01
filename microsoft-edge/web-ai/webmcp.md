@@ -306,6 +306,8 @@ WebMCP is currently in origin trial.  By default, Modern Web Guidance doesn't pr
 
 To install Modern Web Guidance and enable its WebMCP guidance:
 
+1. If not done already, install an up-to-date version of Node.js from [Node.js](https://nodejs.org). Modern Web Guidance requires Node.js version 22 or later.
+
 1. In a terminal, run the following command, and then follow the installation prompts:
 
    ```console
@@ -319,6 +321,8 @@ To install Modern Web Guidance and enable its WebMCP guidance:
    ```console
    npx modern-web-guidance@latest set-allow-origin-trials
    ```
+
+   Run this command in a terminal rather than through your AI coding tool as agents can't enable guidance for origin-trial features on their own.
 
 This opt-in enables guidance for the AI coding tool only.  This opt-in doesn't enable WebMCP in Microsoft Edge or register the site for the origin trial.
 
