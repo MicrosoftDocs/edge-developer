@@ -635,7 +635,7 @@ form.addEventListener("submit", event => {
 });
 ```
 
-This example assumes that `getAndDisplayFlights()` validates the input, displays results or errors on the page, and returns a promise for a JSON-serializable result.  If the search fails, the function must reject the promise instead of reporting success.
+This example assumes that `getAndDisplayFlights()` validates the input, displays results or errors on the page, and returns a promise for a JSON-serializable result.  For actionable errors such as invalid input or a failed search, resolve the promise with a structured error payload (for example, `{ error: "No flights found for those dates." }`) rather than rejecting, because rejected promises only surface a generic failure without forwarding the error details to the agent.
 
 For an end-user submission, the handler leaves the form's normal submission behavior unchanged.  For an agent submission, the handler prevents navigation, and returns the function's result to the agent.
 
