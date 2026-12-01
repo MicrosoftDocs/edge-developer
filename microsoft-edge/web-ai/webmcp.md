@@ -274,7 +274,7 @@ To configure the model provider and run the demo:
 
    The model must support tool calling.  For provider-specific instructions, see [Provider setup](https://github.com/MicrosoftEdge/webmcp-labs/blob/main/webmcp-explorer/README.md#provider-setup) in _WebMCP Explorer_.
 
-1. Save the settings, and then click **Test Connection**.<!-- todo: the Foo button, or link? -->
+1. Save the settings, and then click the **Test Connection** button.
 
    In the WebMCP Explorer sidebar<!-- todo: above, says "side panel" -->, the **Provider configuration** screen is displayed:
 
