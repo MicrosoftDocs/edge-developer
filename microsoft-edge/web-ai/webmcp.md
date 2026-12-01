@@ -495,7 +495,7 @@ document.modelContext.addEventListener("toolchange", () => {
 });
 ```
 
-Pass a `Tool` object that's returned by `getTools()` to `executeTool()`.  If that registration is removed, `executeTool()` rejects <!-- todo: the foo --> with `NotFoundError`, and you must call `getTools()` again.
+Pass a `Tool` object that's returned by `getTools()` to `executeTool()`.  If that registration is removed, `executeTool()` rejects the call with a `NotFoundError`, and you must call `getTools()` again.
 
 Only expose tools to origins that you trust to read user data, or that you trust to take actions on behalf of the end user.
 
