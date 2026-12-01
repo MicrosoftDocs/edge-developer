@@ -569,7 +569,7 @@ To unregister a declarative tool, remove the `toolname` or `tooldescription` att
 
 When an agent invokes a declarative tool, Microsoft Edge fills the form with the agent's input values.
 
-By default, Microsoft Edge focuses the submit button<!-- todo: puts focus on the **Submit** buttton? -->, so that the end user can review and submit the form.  To submit the form automatically instead, add the boolean `toolautosubmit` attribute:
+By default, Microsoft Edge puts focus on the **Submit** buttton, so that the end user can review and submit the form.  To submit the form automatically instead, add the boolean `toolautosubmit` attribute:
 
 ```html
 <form toolname="search-flights"
