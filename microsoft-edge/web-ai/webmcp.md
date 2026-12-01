@@ -256,7 +256,7 @@ To install WebMCP Explorer:
 
 1. Click the **Load unpacked** button.
 
-1. In the file explorer, go to the cloned repo, and then select the `webmcp-labs\webmcp-explorer\dist` directory.<!-- todo: ", and then click the OK button."? -->
+1. In the file explorer, go to the cloned repo, select the `webmcp-labs\webmcp-explorer\dist` directory, and then click the **Select Folder** button.
 
    In the `edge://extensions` page, the WebMCP Explorer extension is displayed in the list of installed extensions:
 
