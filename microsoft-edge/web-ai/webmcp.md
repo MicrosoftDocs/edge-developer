@@ -78,7 +78,7 @@ An in-browser AI agent communicates with the webpage's HTML UI and JavaScript to
 
 ![Diagram: Communicating through the WebMCP runtime](./webmcp-images/architecture.png)
 
-An agent can be built into the browser, provided by a browser extension, or hosted in a webpage, such as a chat widget.  By default, an in-page agent can access tools from its own origin, but cannot access tools from other origins.
+An agent can be built into the browser, provided by a browser extension, or hosted in a webpage, such as a chat widget.  By default, an in-page agent can access tools from its own origin, but can't access tools from other origins.
 
 Registering tools doesn't install or configure an agent.  To test the tools with an agent, use WebMCP Explorer; see [WebMCP Explorer](#test-end-to-end-agent-interactions-with-webmcp-explorer), below.
 
@@ -210,7 +210,7 @@ To inspect and debug tools in DevTools:
 1. In the outline on the left, select **Application** > **WebMCP**.
 
    The **Application** > **WebMCP** page is displayed, including the following sections:
-   * **Tool activity** - Lists the available tools (tools that have been invoked).
+   * **Tool activity** - Lists the tools that have been invoked.
    * **Available tools** - Lists the tools that are currently registered on the page, including both declarative and imperative tools.
 
    ![The Application > WebMCP page](./webmcp-images/devtools-webmcp.png)
@@ -225,7 +225,7 @@ To inspect and debug tools in DevTools:
 
    In the **Application** > **WebMCP** page, in the **Tool activity** section at the top, the list of calls is displayed and updated to show the latest tool call (in this example, `add-sticky`).  The **WebMCP** page shows the details of the `add-sticky` tool:
 
-   ![Details of the `add-sticky` tool](./webmcp-images/devtools-webmcp-run-tool.png)
+   ![Details of the add-sticky tool](./webmcp-images/devtools-webmcp-run-tool.png)
 
 <!-- todo: after DevTools MCP docs published, link to it
 See also:
@@ -274,11 +274,9 @@ To configure the model provider and run the demo:
 
    The model must support tool calling.  For provider-specific instructions, see [Provider setup](https://github.com/MicrosoftEdge/webmcp-labs/blob/main/webmcp-explorer/README.md#provider-setup) in _WebMCP Explorer_.
 
-1. Save the settings, and then click the **Test Connection** button.
+1. Click the **Save** button, and then click the **Test Connection** button:
 
-   In WebMCP Explorer, the **Provider configuration** screen is displayed:
-
-   ![The Provider configuration screen](./webmcp-images/llm-provider-config.png)
+   ![The Config tab in WebMCP Explorer, showing the provider settings and the Save and Test Connection buttons](./webmcp-images/llm-provider-config.png)
 
 1. In a new tab, go to the [Contoso Pizza](https://microsoftedge.github.io/webmcp-labs/pizza-order/) demo.
 
@@ -290,7 +288,7 @@ To configure the model provider and run the demo:
 
    ![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open. The Agent tab is selected, and WebMCP is using tools on the site.](./webmcp-images/webmcp-running.png)
 
-To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, with the **WebMCP Explorer** extension displayed in the Microsoft Edge sidebar, select the **Tools** tab to display the currently registered `browse` and `create-order` tools:
+To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, with the WebMCP Explorer extension displayed in the Microsoft Edge sidebar, select the **Tools** tab to display the currently registered `browse` and `create-order` tools:
 
 ![The WebMCP Explorer sidebar](./webmcp-images/explorer-tools-tab.png)
 
@@ -306,7 +304,7 @@ WebMCP is currently in origin trial.  By default, Modern Web Guidance doesn't pr
 
 To install Modern Web Guidance and enable its WebMCP guidance:
 
-1. If not done already, install an up-to-date version of Node.js from [Node.js](https://nodejs.org). Modern Web Guidance requires Node.js version 22 or later.
+1. If not done already, install an up-to-date version of Node.js from [Node.js](https://nodejs.org).  Modern Web Guidance requires Node.js version 22 or later.
 
 1. In a terminal, run the following command, and then follow the installation prompts:
 
@@ -458,8 +456,8 @@ Pass this signal to long-running work, such as `fetch()` calls.  The above fligh
 
 WebMCP uses signals for two different purposes:
 
-* **Registration signal:** The site creates this signal and then passes the signal to `registerTool()`.  Aborting the tool call unregisters the tool.
-* **Execution signal:** The browser creates this signal and then passes the signal to `execute()`.  Aborting the tool call cancels a tool call, not the tool's registration.
+* **Registration signal:** The site creates this signal and then passes the signal to `registerTool()`.  Aborting this signal unregisters the tool.
+* **Execution signal:** The browser creates this signal and then passes the signal to `execute()`.  Aborting this signal cancels a tool call, not the tool's registration.
 
 After cancellation, the agent doesn't receive the tool's return value.  Cancellation doesn't undo work that's already completed.  For a payment, booking, or other irreversible action, check `signal.aborted` before committing the action, and keep the site's normal confirmation and server-side checks.
 
@@ -477,7 +475,7 @@ await document.modelContext.registerTool(toolDefinition, {
 
 An in-page agent can discover available tools with `document.modelContext.getTools()`, execute a tool with `executeTool()`, and listen for changes with the `toolchange` event.
 
-Cross-origin tools are included only when both sides opt in; only when the registering page lists the caller in `exposedTo`, and the caller requests that origin in `fromOrigins`.
+Cross-origin tools are included only when both sides opt in: the registering page lists the caller in `exposedTo`, and the caller requests that origin in `fromOrigins`.
 
 ```javascript
 // Retrieve same-origin tools and opted-in tools from a partner origin:
@@ -575,7 +573,7 @@ To unregister a declarative tool, remove the `toolname` or `tooldescription` att
 
 When an agent invokes a declarative tool, Microsoft Edge fills the form with the agent's input values.
 
-By default, Microsoft Edge puts focus on the **Submit** buttton, so that the end user can review and submit the form.  To submit the form automatically instead, add the boolean `toolautosubmit` attribute:
+By default, Microsoft Edge puts focus on the form's submit button, so that the end user can review and submit the form.  To submit the form automatically instead, add the boolean `toolautosubmit` attribute:
 
 ```html
 <form toolname="search-flights"
@@ -651,7 +649,7 @@ The design of responses from forms that navigate to another page is still under 
 <!-- ====================================================================== -->
 ## Security best practices for WebMCP tools
 
-A tool runs using the page's client-side access, so that an agent can trigger actions in the end user's signed-in session.
+A tool runs using the page's client-side access, so an agent can trigger actions in the end user's signed-in session.
 
 Treat every tool call as untrusted input, because an agent calling your tool could be influenced by prompt injection from another webpage or untrusted content.
 
@@ -677,7 +675,7 @@ The agent is responsible for defending against prompt injection.  Your site can 
 
 * Don't interpolate user-generated or untrusted content into tool names, descriptions (`description` or `tooldescription`), or parameter descriptions.
 * Return structured data that includes only the fields that are needed, rather than returning raw HTML or large freeform text blocks, which can carry hidden instructions or unrelated user-generated content.
-* To prevent prompt injection, when a tool returns user-generated or external content, set `untrustedContentHint: true`, rather than relying on the hint alone.
+* When a tool returns user-generated or external content, set `untrustedContentHint: true`.
 
 
 <!-- ------------------------------ -->
@@ -712,7 +710,7 @@ GitHub:
 * [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md)
 * [WebMCP Labs](https://github.com/MicrosoftEdge/webmcp-labs)
 
-NPM or Angular:
+Packages and framework integrations:
 * [webmcp-types](https://www.npmjs.com/package/webmcp-types) - TypeScript typings.
 * Experimental framework integrations:
    * [React (`use-webmcp-tool`)](https://www.npmjs.com/package/use-webmcp-tool)
