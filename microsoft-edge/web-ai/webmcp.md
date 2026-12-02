@@ -223,7 +223,7 @@ To inspect and debug tools in DevTools:
 
    The webpage runs the tool, such as the `add-sticky` tool.  In this example, a new sticky note appears in the demo page, containing the text that you entered in the input parameters.
 
-   In the **Application** > **WebMCP** page, in the **Tool activity** section at the top, the list of calls is displayed and updated to show the latest tool call (in this example, `add-sticky`).  The **WebMCP** pane shows the details of the `add-sticky` tool:
+   In the **Application** > **WebMCP** page, in the **Tool activity** section at the top, the list of calls is displayed and updated to show the latest tool call (in this example, `add-sticky`).  The **WebMCP** page shows the details of the `add-sticky` tool:
 
    ![Details of the `add-sticky` tool](./webmcp-images/devtools-webmcp-run-tool.png)
 
