@@ -276,7 +276,9 @@ To configure the model provider and run the demo:
 
 1. Click the **Save** button, and then click the **Test Connection** button:
 
-   ![The Config tab in WebMCP Explorer, showing the provider settings and the Save and Test Connection buttons](./webmcp-images/llm-provider-config.png)
+   ![The Config tab in WebMCP Explorer, showing the provider settings, the Save button, and the Test Connection button](./webmcp-images/llm-provider-config.png)
+
+   The message "Connection successful!" appears below the **Test Connection** button.
 
 1. In a new tab, go to the [Contoso Pizza](https://microsoftedge.github.io/webmcp-labs/pizza-order/) demo.
 
