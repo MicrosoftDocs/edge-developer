@@ -5,7 +5,7 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 11/30/2026
+ms.date: 12/02/2026
 ---
 # Expose site actions to AI agents with WebMCP
 
@@ -123,9 +123,9 @@ To enable WebMCP on a development device:
 
    The page is filtered to show the matching flag.
 
-1. Under **WebMCP for testing**, select **Enabled**:
+1. Next to **WebMCP for testing**, select **Enabled**:
 
-   ![The edge://flags page with WebMCP for testing set to Enabled and the Restart button available.](./webmcp-images/flag.png)
+   ![The edge://flags page with "WebMCP for testing" set to Enabled and the Restart button available.](./webmcp-images/flag.png)
 
    In the lower right, the **Restart** button appears.
 
@@ -223,7 +223,7 @@ To inspect and debug tools in DevTools:
 
    The webpage runs the tool, such as the `add-sticky` tool.  In this example, a new sticky note appears in the demo page, containing the text that you entered in the input parameters.
 
-   In the **WebMCP** pane, in the **Tool activity** section at the top, the list is updated to show the latest tool call.  The **WebMCP** pane shows the details of the `add-sticky` tool:
+   In the **Application** > **WebMCP** page, in the **Tool activity** section at the top, the list of calls is displayed and updated to show the latest tool call (in this example, `add-sticky`).  The **WebMCP** pane shows the details of the `add-sticky` tool:
 
    ![Details of the `add-sticky` tool](./webmcp-images/devtools-webmcp-run-tool.png)
 
@@ -264,7 +264,7 @@ To install WebMCP Explorer:
 
 1. Click the WebMCP Explorer extension icon.  If the icon isn't visible in the toolbar, click **Extensions**, and then click **WebMCP Explorer**.
 
-   WebMCP Explorer appears in the Microsoft Edge sidebar
+   WebMCP Explorer appears in the Microsoft Edge sidebar.
 
 To configure the model provider and run the demo:
 
@@ -288,7 +288,7 @@ To configure the model provider and run the demo:
 
    The extension uses the configured model and the page's WebMCP tools to complete the goal:
 
-   ![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open. The agent tab is selected and WebMCP is using tools on the site.](./webmcp-images/webmcp-running.png)
+   ![The Contoso Pizza demo site, with the WebMCP Explorer sidebar open. The Agent tab is selected, and WebMCP is using tools on the site.](./webmcp-images/webmcp-running.png)
 
 To inspect a site's tools without running a complete agent task, use the **Tools** tab.  The **Tools** tab lists the tools that are registered on the current page, and lets you run a tool with custom JSON input.  For example, at the Contoso Pizza demo page, with the **WebMCP Explorer** extension displayed in the Microsoft Edge sidebar, select the **Tools** tab to display the currently registered `browse` and `create-order` tools:
 
@@ -322,7 +322,7 @@ To install Modern Web Guidance and enable its WebMCP guidance:
    npx modern-web-guidance@latest set-allow-origin-trials
    ```
 
-   Run this command in a terminal rather than through your AI coding tool as agents can't enable guidance for origin-trial features on their own.
+   Run this command in a terminal rather than through your AI coding tool, because agents can't enable guidance for origin-trial features on their own.
 
 This opt-in enables guidance for the AI coding tool only.  This opt-in doesn't enable WebMCP in Microsoft Edge or register the site for the origin trial.
 
@@ -351,7 +351,7 @@ if ("modelContext" in document) {
 
 For example, a flight booking site might already have an asynchronous `getAndDisplayFlights()` function.  This function accepts search criteria, fetches flights, displays them on the page, and returns results that can be serialized as JSON.
 
-To expose that function as a tool:
+The following example code exposes the `getAndDisplayFlights()` function as a tool:
 
 ```javascript
 if ("modelContext" in document) {
@@ -391,7 +391,7 @@ if ("modelContext" in document) {
 }
 ```
 
-This example assumes that `getAndDisplayFlights()` validates the search criteria and passes the `signal` to its network requests.  Before registering the tool, define the function in the site's code.  Use the snippet in a JavaScript module or an asynchronous function, because it uses `await`.
+This example assumes that `getAndDisplayFlights()` validates the search criteria and passes the `signal` to its network requests.  Before registering the tool, define the function in the site's code.  Use this code snippet within a JavaScript module or within an asynchronous function, because the snippet uses `await`.
 
 The tool definition includes the following properties:
 
@@ -563,7 +563,9 @@ Microsoft Edge generates a tool input schema from the form's controls:
 * The `required` attribute identifies required parameters.
 * A `<select>` element's option values provide the allowed values.
 
-To inspect how Microsoft Edge exposes the form, use the **WebMCP** pane in DevTools, or the **Tools** tab in WebMCP Explorer.
+To inspect how Microsoft Edge exposes the form, use either:
+* The **Application** > **WebMCP** page in DevTools.
+* The **Tools** tab in WebMCP Explorer.
 
 To unregister a declarative tool, remove the `toolname` or `tooldescription` attribute from the `<form>` element.
 
@@ -639,7 +641,7 @@ form.addEventListener("submit", event => {
 });
 ```
 
-This example assumes that `getAndDisplayFlights()` validates the input, displays results or errors on the page, and returns a promise for a JSON-serializable result.  For actionable errors such as invalid input or a failed search, resolve the promise with a structured error payload (for example, `{ error: "No flights found for those dates." }`) rather than rejecting, because rejected promises only surface a generic failure without forwarding the error details to the agent.
+This example assumes that `getAndDisplayFlights()` validates the input, displays results or errors on the page, and returns a promise for a JSON-serializable result.  For actionable errors such as invalid input or a failed search, resolve the promise with a structured error payload (for example, `{ error: "No flights found for those dates." }`), rather than rejecting the promise, because a rejected promise would only return a generic failure, without forwarding the error details to the agent.
 
 For an end-user submission, the handler leaves the form's normal submission behavior unchanged.  For an agent submission, the handler prevents navigation, and returns the function's result to the agent.
 
