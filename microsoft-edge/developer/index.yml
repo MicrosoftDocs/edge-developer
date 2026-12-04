@@ -51,7 +51,7 @@ landingContent:
           - text: Release notes for Microsoft Edge web platform
             url: ../web-platform/release-notes/index.md
 
-          - text: Site compatibility-impacting changes
+          - text: Site compatibility-impacting changes coming to Microsoft Edge
             url: ../web-platform/site-impacting-changes.md
 
           - text: Test experimental APIs and features by using origin trials

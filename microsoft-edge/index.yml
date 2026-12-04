@@ -205,7 +205,7 @@ conceptualContent:
               url: ./web-platform/release-notes/index.md
               itemType: whats-new
 
-            - text: Site compatibility-impacting changes
+            - text: Site compatibility-impacting changes coming to Microsoft Edge
               url: ./web-platform/site-impacting-changes.md
               itemType: whats-new
 

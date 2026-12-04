@@ -16,24 +16,26 @@
 # bottom leaf nodes
 # =============================================================================
 # top leaf nodes
-- name: Microsoft Edge Developer documentation  # docset landing page
+- name: Microsoft Edge Developer documentation  # docset landing page  # in hub page
   href: developer/index.yml
   displayName: landing
   items:
-    - name: Develop for the web with Microsoft Edge
+    - name: Develop for the web with Microsoft Edge  # not in hub or docset landing
       href: ./develop-web-microsoft-edge.md
 # /top leaf nodes
 # =============================================================================
 # Release notes [web platform]
     - name: Release notes
       items:
-        - name: Release notes for Microsoft Edge web platform
+        - name: Release notes for Microsoft Edge web platform  # in hub & docset landing
           href: ./web-platform/release-notes/index.md
           displayName: what's new, announcements
 
           # maint:
           # toc.yml - add new relnotes page, move a relnotes page to archive
           # /web-platform/release-notes/index.md - add new relnotes page, remove earliest relnotes page
+
+          # these are not in hub page or a landing page:
 
         - name: Microsoft Edge 159
           href: ./web-platform/release-notes/159.md
@@ -146,59 +148,59 @@
               href: ./web-platform/release-notes/133.md
               displayName: Microsoft Edge 133 web platform release notes (Feb. 2025)  # page title
 
-        - name: Site compatibility-impacting changes coming to Microsoft Edge
+        - name: Site compatibility-impacting changes coming to Microsoft Edge  # in hub & docset landing
           href: ./web-platform/site-impacting-changes.md
 # /Release notes
 # =============================================================================
 # Experimental APIs for Microsoft Edge
     - name: Experimental APIs for Microsoft Edge
       items:
-        - name: Test experimental APIs and features by using origin trials
+        - name: Test experimental APIs and features by using origin trials  # in hub & docset landing
           href: ./origin-trials/index.md
           displayName: Experimental web platform features  # standard term eg in edge://flags
 
-        - name: Provide user-relevant ads with the Ad Selection API
+        - name: Provide user-relevant ads with the Ad Selection API  # not in hub or docset landing
           href: ./web-platform/ad-selection-api.md
 # /Experimental APIs for Microsoft Edge
 # =============================================================================
 # AI for the web
     - name: AI for the web
       items:
-        - name: AI for the web
+        - name: AI for the web  # not in hub or docset landing (nav page)
           href: ./web-ai/index.md
 
         - name: AI web APIs for sites
           items:
-            - name: AI web APIs for sites
+            - name: AI web APIs for sites  # not in hub or docset landing (nav page)
               href: ./web-ai/ai-web-apis.md
 
-            - name: Prompt a built-in language model with the Prompt API
+            - name: Prompt a built-in language model with the Prompt API  # in hub & docset landing
               href: ./web-ai/prompt-api.md
 
-            - name: Summarize, write, and rewrite text with the Writing Assistance APIs
+            - name: Summarize, write, and rewrite text with the Writing Assistance APIs  # in hub & docset landing
               href: ./web-ai/writing-assistance-apis.md
 
-            - name: Correct grammar, spelling, and punctuation errors in text with the Proofreader API
+            - name: Correct grammar, spelling, and punctuation errors in text with the Proofreader API  # in hub & docset landing
               href: ./web-ai/proofreader-api.md
 
-            - name: Translate text with the Translator API
+            - name: Translate text with the Translator API  # in hub & docset landing
               href: ./web-ai/translator-api.md
 
-            - name: Detect languages with the Language Detector API
+            - name: Detect languages with the Language Detector API  # in hub & docset landing
               href: ./web-ai/languagedetector-api.md
 
-            - name: Convert speech to text with the SpeechRecognition API
+            - name: Convert speech to text with the SpeechRecognition API  # in hub & docset landing
               href: ./web-ai/speech-recognition-api.md
 
-            - name: Classify text with the Decisions API
+            - name: Classify text with the Decisions API  # in hub & docset landing
               href: ./web-ai/decisions-api.md
 
         - name: Expose a site to AI agents
           items:
-            - name: Expose site actions to AI agents with WebMCP
+            - name: Expose site actions to AI agents with WebMCP  # in hub & docset landing
               href: ./web-ai/webmcp.md
 
-            - name: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
+            - name: Let agents inspect your site and WebView2 app with Chrome DevTools MCP  # in hub & docset landing
               href: ./web-ai/devtools-mcp-server.md
 # /AI for the web
 # =============================================================================
@@ -207,18 +209,20 @@
     - name: Microsoft Edge DevTools
       items:
 # -----------------------------------------------------------------------------
-        - name: Microsoft Edge DevTools documentation  # landing page
+        - name: Microsoft Edge DevTools documentation  # landing page  # in hub page & devtools landing   
           href: ./devtools/landing/index.yml
           displayName: landing
 # -----------------------------------------------------------------------------
-        - name: Overview of DevTools
+        - name: Overview of DevTools  # in hub & docset landing & devtools landing
           href: ./devtools/overview.md
 # -----------------------------------------------------------------------------
         - name: What's new
           items:
-            - name: What's new in Microsoft Edge DevTools
+            - name: What's new in Microsoft Edge DevTools  # in hub & docset landing & devtools landing
               href: ./devtools/whats-new/index.md
               displayName: release notes, announcements
+
+              # these are not in hub page or a landing page:
 
               # latest 10
               # maint:
@@ -546,142 +550,142 @@
 # -----------------------------------------------------------------------------
         - name: Experimental features
           items:
-            - name: Experimental features in Microsoft Edge DevTools
+            - name: Experimental features in Microsoft Edge DevTools  # not in hub; in devtools landing
               href: ./devtools/experimental-features/index.md
               displayName: settings
 
-            - name: Share a memory trace with more data
+            - name: Share a memory trace with more data  # todo: not in hub or a landing
               href: ./devtools/experimental-features/share-memory-traces.md
               displayName: Experimental features, Memory tool
 # -----------------------------------------------------------------------------
         - name: Samples
           items:
-            - name: Sample code for DevTools
+            - name: Sample code for DevTools  # not in hub; in dt landing
               href: ./devtools/samples/index.md
               displayName: demo
 # TOOLS =======================================================================
         - name: Tools
           items:
-            - name: About the list of tools
+            - name: About the list of tools  # not in hub or a landing
               href: ./devtools/about-tools.md
 # =============================================================================
 # Default tools
 # -----------------------------------------------------------------------------
             - name: Inspect tool
               items:
-                - name: Analyze pages using the Inspect tool
+                - name: Analyze pages using the Inspect tool  # in devtools landing
                   href: ./devtools/css/inspect.md
 # -----------------------------------------------------------------------------
             - name: Device Emulation
               items:
-                - name: Emulate mobile devices (Device Emulation)
+                - name: Emulate mobile devices (Device Emulation)  # in devtools landing
                   href: ./devtools/device-mode/index.md
                   displayName: device emulator, device mode, device simulation, device simulator, throttle, throttling  # also Network conditions tool (1x), Settings > Devices (1x)
 
-                - name: Emulate dual-screen and foldable devices
+                - name: Emulate dual-screen and foldable devices  # not in hub or a landing
                   href: ./devtools/device-mode/dual-screen-and-foldables.md
                   displayName: Device Emulation, Device Emulator, Device Mode
 
-                - name: Emulate and test other browsers
+                - name: Emulate and test other browsers  # not in hub or a landing
                   href: ./devtools/device-mode/testing-other-browsers.md
                   displayName: Device Emulation, Device Emulator, Device Mode
 # -----------------------------------------------------------------------------
             - name: Welcome tool
               items:
-                - name: Welcome tool
+                - name: Welcome tool  # not in hub or a landing
                   href: ./devtools/welcome/welcome-tool.md
 # -----------------------------------------------------------------------------
             - name: Elements tool, for CSS, HTML, and the DOM
               items:
-                - name: Inspect, edit, and debug HTML and CSS with the Elements tool
+                - name: Inspect, edit, and debug HTML and CSS with the Elements tool  # not in hub or a landing
                   href: ./devtools/elements/elements-tool.md
 
                 - name: DOM
                   items:
-                    - name: Get started viewing and changing the DOM
+                    - name: Get started viewing and changing the DOM  # in devtools landing
                       href: ./devtools/dom/index.md
                       displayName: Elements tool
 
-                    - name: Badges reference
+                    - name: Badges reference  # not in hub or a landing
                       href: ./devtools/elements/badges.md
                       displayName: Elements tool
 
                 - name: CSS
                   items:
-                    - name: Get started viewing and changing CSS
+                    - name: Get started viewing and changing CSS  # in devtools landing
                       href: ./devtools/css/index.md
                       displayName: Elements tool
 
-                    - name: Find invalid, overridden, inactive, and other CSS
+                    - name: Find invalid, overridden, inactive, and other CSS  # not in hub or a landing
                       href: ./devtools/css/issues.md
                       displayName: Elements tool
 
-                    - name: Inspect CSS Grid layouts
+                    - name: Inspect CSS Grid layouts  # not in hub or a landing
                       href: ./devtools/css/grid.md
                       displayName: Elements tool
 
-                    - name: Inspect and debug CSS flexbox layout
+                    - name: Inspect and debug CSS flexbox layout  # not in hub or a landing
                       href: ./devtools/css/flexbox.md
                       displayName: Elements tool
 
-                    - name: Style editing for CSS-in-JS frameworks
+                    - name: Style editing for CSS-in-JS frameworks  # not in hub or a landing
                       href: ./devtools/css/css-in-js.md
                       displayName: Elements tool
 
-                    - name: Inspect and debug CSS container queries
+                    - name: Inspect and debug CSS container queries  # not in hub or a landing
                       href: ./devtools/css/container-queries.md
                       displayName: Elements tool
 
-                    - name: CSS features reference
+                    - name: CSS features reference  # in devtools landing
                       href: ./devtools/css/reference.md
                       displayName: Elements tool
 # -----------------------------------------------------------------------------
             - name: Console tool
               items:
-                - name: Console overview
+                - name: Console overview  # in devtools landing
                   href: ./devtools/console/index.md
                   displayName: Console tool
 
-                - name: Console features reference
+                - name: Console features reference  # in devtools landing
                   href: ./devtools/console/reference.md
                   displayName: Console tool
 
-                - name: Log messages in the Console tool
+                - name: Log messages in the Console tool  # not in hub or a landing
                   href: ./devtools/console/console-log.md
 
-                - name: Run JavaScript in the Console
+                - name: Run JavaScript in the Console  # in devtools landing
                   href: ./devtools/console/console-javascript.md
                   displayName: Console tool
 
-                - name: Explain Console errors and warnings using Copilot in Edge
+                - name: Explain Console errors and warnings using Copilot in Edge  # not in hub or a landing
                   href: ./devtools/console/copilot-explain-console.md
                   displayName: Console tool
 
-                - name: Format and style messages in the Console
+                - name: Format and style messages in the Console  # not in hub or a landing
                   href: ./devtools/console/format-style.md
                   displayName: Console tool
 
-                - name: Console object API Reference
+                - name: Console object API Reference  # in devtools landing
                   href: ./devtools/console/api.md
                   displayName: Console tool
 
-                - name: Console tool utility functions and selectors
+                - name: Console tool utility functions and selectors  # not in hub or a landing
                   href: ./devtools/console/utilities.md
                   displayName: API Reference, DOM selectors
 
-                - name: Monitor changes in JavaScript using Live Expressions
+                - name: Monitor changes in JavaScript using Live Expressions  # not in hub or a landing
                   href: ./devtools/console/live-expressions.md
                   displayName: Console tool
 
-                - name: Fix JavaScript errors reported in the Console
+                - name: Fix JavaScript errors reported in the Console  # in devtools landing
                   href: ./devtools/console/console-debug-javascript.md
                   displayName: Console tool, Sources tool, Network tool
 
-                - name: Interact with the DOM using the Console
+                - name: Interact with the DOM using the Console  # not in hub or a landing
                   href: ./devtools/console/console-dom-interaction.md
                   displayName: Console tool
 
-                - name: Filter Console messages
+                - name: Filter Console messages  # not in hub or a landing
                   href: ./devtools/console/console-filters.md
                   displayName: Console tool
 # -----------------------------------------------------------------------------
