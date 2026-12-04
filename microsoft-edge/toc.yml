@@ -169,6 +169,9 @@
 
         - name: AI web APIs for sites
           items:
+            - name: AI web APIs for sites
+              href: ./web-ai/ai-web-apis.md
+
             - name: Prompt a built-in language model with the Prompt API
               href: ./web-ai/prompt-api.md
 
