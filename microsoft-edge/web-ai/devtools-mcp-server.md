@@ -10,7 +10,7 @@ ms.date: 11/11/2026
 ---
 # Let agents inspect your site and WebView2 app with Chrome DevTools MCP
 
-Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2.
+Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2, by using a Model-Context-Protocol (MCP) server.
 
 **Detailed contents:**
 * [Introduction](#introduction)
@@ -49,15 +49,13 @@ Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such 
 <!-- ====================================================================== -->
 ## Introduction
 
-<!-- copied to top of article: -->
-Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2.
-<!-- / end of copied to top of article -->
+Use Chrome DevTools MCP to give AI agents access to your website, such as to debug the website.  Use Chrome DevTools MCP when you have implemented a site, and are asking an AI agent to test the site, locally.
 
 Chrome DevTools for agents acts as a Model-Context-Protocol (MCP) server, giving your AI coding assistant access to the full power of Microsoft Edge DevTools for reliable automation, in-depth debugging, and performance analysis.
 
 The Chrome DevTools MCP server supports connecting to any Chromium-based browser, including Microsoft Edge and WebView2.  Because the server is built for the Google Chrome browser, you need to provide extra configuration to point the server at Microsoft Edge or a WebView2 instance.
 
-This guide covers three scenarios:
+This guide covers three scenarios for using the MCP server:
 
 * [Launch Edge](#launch-edge) — the MCP server starts Microsoft Edge for you.
 * [Auto-connect to a running Edge instance](#auto-connect-to-a-running-edge-instance) — you start Edge yourself and the MCP server connects to it.
