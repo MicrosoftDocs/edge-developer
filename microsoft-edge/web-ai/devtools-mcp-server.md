@@ -49,7 +49,7 @@ Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such 
 <!-- ====================================================================== -->
 ## Introduction
 
-Use MCP to give AI agents access to your website, such as to debug the website.  In this overall scenario, you have implemented the site, and are asking an AI agent to test it, locally.
+Use Chrome DevTools MCP to give AI agents access to your website, such as to debug the website.  Use Chrome DevTools MCP when you have implemented a site, and are asking an AI agent to test the site, locally.
 
 Chrome DevTools for agents acts as a Model-Context-Protocol (MCP) server, giving your AI coding assistant access to the full power of Microsoft Edge DevTools for reliable automation, in-depth debugging, and performance analysis.
 
