@@ -190,11 +190,11 @@
             - name: Classify text with the Decisions API
               href: ./web-ai/decisions-api.md
 
-        - name: Expose site actions to AI agents with WebMCP
-          href: ./web-ai/webmcp.md
-
-        - name: DevTools for agents
+        - name: Expose a site to AI agents
           items:
+            - name: Expose site actions to AI agents with WebMCP
+              href: ./web-ai/webmcp.md
+
             - name: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
               href: ./web-ai/devtools-mcp-server.md
 # /AI for the web

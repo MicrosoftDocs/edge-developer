@@ -84,6 +84,9 @@ landingContent:
           - text: Classify text with the Decisions API
             url: ../web-ai/decisions-api.md
 
+          - text: Expose site actions to AI agents with WebMCP
+            url: ../web-ai/webmcp.md
+
           - text: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
             url: ../web-ai/devtools-mcp-server.md
 

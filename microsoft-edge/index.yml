@@ -245,6 +245,10 @@ conceptualContent:
               url: ./web-ai/decisions-api.md
               itemType: how-to-guide
 
+            - text: Expose site actions to AI agents with WebMCP
+              url: ./web-ai/webmcp.md
+              itemType: how-to-guide
+
             - text: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
               url: ./web-ai/devtools-mcp-server.md
               itemType: how-to-guide
