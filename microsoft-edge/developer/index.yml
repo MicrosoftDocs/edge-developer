@@ -171,7 +171,7 @@ landingContent:
           - text: Progressive Web Apps (PWAs) documentation  # pwa landing page
             url: ../progressive-web-apps/landing/index.yml
 
-          - text: Overview of Progressive Web Apps
+          - text: Overview of Progressive Web Apps (PWAs)
             url: ../progressive-web-apps/index.md
 
       - linkListType: whats-new

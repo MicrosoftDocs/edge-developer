@@ -337,7 +337,7 @@ conceptualContent:
               url: ./progressive-web-apps/landing/index.yml
               itemType: overview
 
-            - text: Overview of Progressive Web Apps
+            - text: Overview of Progressive Web Apps (PWAs)
               url: ./progressive-web-apps/index.md
               itemType: overview
 

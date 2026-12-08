@@ -45,7 +45,7 @@ Use WebMCP to expose a webpage's actions as tools that AI agents can use to comp
 <!-- ====================================================================== -->
 ## Introduction
 
-The WebMCP API exposes site actions as tools for AI agents to use on behalf of end users.  Use WebMCP to expose your live site (which end-users might be using) to AI agents.
+The WebMCP API exposes the actions of your site as tools for AI agents to use on behalf of end users.  Use WebMCP to expose your live site to AI agents.
 
 WebMCP is a web API, but it doesn't run an AI model for the site.  Instead, WebMCP connects the site's existing functionality to agents that interact with the site through the browser.  This is different from AI web APIs for sites, which run AI models from the site's JavaScript code.  See [AI for the web](./index.md).
 
@@ -514,8 +514,10 @@ Only expose tools to origins that you trust to read user data, or that you trust
 If your site uses HTML forms to handle actions that you want to expose as WebMCP tools, you can declare those forms as tools using the HTML form API.  The HTML form API is in development, and is subject to change.
 
 Declarative WebMCP currently works in Microsoft Edge, but it is not in the current WebMCP specification, and remains under exploration in a separate explainer.
-* [WebMCP](https://webmachinelearning.github.io/webmcp/) - Spec.
-* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md) - Explainer.
+
+See also:
+* [WebMCP](https://webmachinelearning.github.io/webmcp/) - The WebMCP specification.
+* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md) - The WebMCP HTML form API explainer.
 
 Please provide feedback, through the [WebMCP](https://github.com/webmachinelearning/webmcp/issues) repository.
 
@@ -718,8 +720,8 @@ For issues with WebMCP Explorer or the demos, use the [Issues](https://github.co
 * [Let agents inspect your site and WebView2 app with Chrome DevTools MCP](./devtools-mcp-server.md)
 
 GitHub:
-* [WebMCP](https://webmachinelearning.github.io/webmcp/) specification.
-* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md)
+* [WebMCP](https://webmachinelearning.github.io/webmcp/) - The WebMCP specification.
+* [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md) - The WebMCP HTML form API explainer.
 * [WebMCP Labs](https://github.com/MicrosoftEdge/webmcp-labs)
 
 Packages and framework integrations:

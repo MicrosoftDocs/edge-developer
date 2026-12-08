@@ -15,6 +15,8 @@
 # DualEngine
 # bottom leaf nodes
 # =============================================================================
+# maint: when add a new article, consider whether to add to hub page & landing pages
+# =============================================================================
 # top leaf nodes
 - name: Microsoft Edge Developer documentation  # docset landing page  # in hub page
   href: developer/index.yml
@@ -691,39 +693,39 @@
 # -----------------------------------------------------------------------------
             - name: Sources tool, for editing files and debugging JavaScript
               items:
-                - name: Sources tool overview
+                - name: Sources tool overview  # in devtools landing
                   href: ./devtools/sources/index.md
                   displayName: Quick source tool  # Quick source tool is covered in section "Displaying source files when using a different tool"
 
-                - name: Get started debugging JavaScript
+                - name: Get started debugging JavaScript  # not in hub or a landing
                   href: ./devtools/javascript/index.md
                   displayName: Sources tool
 
-                - name: Pause code with breakpoints
+                - name: Pause code with breakpoints  # not in hub or a landing
                   href: ./devtools/javascript/breakpoints.md
                   displayName: Sources tool
 
-                - name: JavaScript debugging features
+                - name: JavaScript debugging features  # in devtools landing
                   href: ./devtools/javascript/reference.md
                   displayName: Sources tool
 
-                - name: Explain source code using Copilot in Edge
+                - name: Explain source code using Copilot in Edge  # not in hub or a landing
                   href: ./devtools/javascript/copilot-explain-source-code.md
                   displayName: Sources tool, Copilot in Edge, Copilot, Explain source code
 
-                - name: Run snippets of JavaScript on any webpage
+                - name: Run snippets of JavaScript on any webpage  # not in hub or a landing
                   href: ./devtools/javascript/snippets.md
                   displayName: Sources tool
 
-                - name: Edit and save files in a workspace (Sources tool Workspace tab)  # Use DevTools as an in-browser IDE
+                - name: Edit and save files in a workspace (Sources tool Workspace tab)  # Use DevTools as an in-browser IDE  # not in hub or a landing
                   href: ./devtools/workspaces/index.md
                   displayName: Sources tool
 
-                - name: Workspace tutorial (Sources tool Workspace tab)
+                - name: Workspace tutorial (Sources tool Workspace tab)  # not in hub or a landing
                   href: ./devtools/workspaces/workspace-tutorial.md
                   displayName: Sources tool
 
-                - name: Override webpage resources with local copies (Overrides tab)
+                - name: Override webpage resources with local copies (Overrides tab)  # not in hub or a landing
                   href: ./devtools/javascript/overrides.md
                   displayName: Sources tool
 
@@ -1280,24 +1282,24 @@
           href: ./extensions/landing/index.yml
           displayName: add-ons, themes, landing
 
-        - name: Overview of Microsoft Edge extensions
+        - name: Overview of Microsoft Edge extensions  # in hub page & extensions landing
           href: ./extensions/index.md
 
-        - name: User docs about Microsoft Edge extensions
+        - name: User docs about Microsoft Edge extensions  # in extensions landing
           href: ./extensions/getting-started/user-docs.md
 # -----------------------------------------------------------------------------
         - name: Release notes
           items:
-            - name: Release notes for Microsoft Edge extensions
+            - name: Release notes for Microsoft Edge extensions  # in extensions landing
               href: ./extensions/release-notes/index.md
 
-            - name: Archived release notes for Microsoft Edge extensions
+            - name: Archived release notes for Microsoft Edge extensions  # not in hub or a landing
               href: ./extensions/release-notes/archive.md
 
 # -----------------------------------------------------------------------------
         - name: Get started
           items:
-            - name: Get started developing an extension
+            - name: Get started developing an extension  # in hub, docset landing, extensions landing
               href: ./extensions/getting-started/index.md
 
             - name: Extension concepts and architecture
@@ -1471,22 +1473,22 @@
           href: ./progressive-web-apps/landing/index.yml
           displayName: landing
 
-        - name: Overview of Progressive Web Apps (PWAs)
+        - name: Overview of Progressive Web Apps (PWAs)  # in hub, docset landing, pwa landing
           href: ./progressive-web-apps/index.md
 # -----------------------------------------------------------------------------
-        - name: What's new in PWAs
+        - name: What's new in PWAs  # in hub, docset landing, pwa landing
           href: ./progressive-web-apps/whats-new/pwa.md
           displayName: release notes, announcements
 # -----------------------------------------------------------------------------
         - name: Get started
           items:
-            - name: Use Progressive Web Apps (PWAs) in Microsoft Edge
+            - name: Use Progressive Web Apps (PWAs) in Microsoft Edge  # in pwa landing
               href: ./progressive-web-apps/ux.md
 
-            - name: Get started developing a PWA
+            - name: Get started developing a PWA  # in hub, docset landing, pwa landing
               href: ./progressive-web-apps/how-to/index.md
 
-            - name: Temperature converter sample
+            - name: Temperature converter sample  # not in hub or a landing
               href: ./progressive-web-apps/samples/temperature-converter.md
 
             - name: Temperature converter source files
@@ -1494,7 +1496,7 @@
 # -----------------------------------------------------------------------------
         - name: Samples
           items:
-            - name: Progressive Web App samples
+            - name: Progressive Web App samples  # in pwa landing
               href: ./progressive-web-apps/samples/index.md
 # -----------------------------------------------------------------------------
         - name: Integrate a PWA into Windows

@@ -10,7 +10,7 @@ ms.date: 12/04/2026
 ---
 # AI web APIs for sites
 
-Use these web APIs from the JavaScript code in your website, to run AI models.
+Use these web APIs from the JavaScript code in your website or browser extension, to run AI models.
 
 * [Prompt a built-in language model with the Prompt API](../web-ai/prompt-api.md)
 * [Summarize, write, and rewrite text with the Writing Assistance APIs](../web-ai/writing-assistance-apis.md)
