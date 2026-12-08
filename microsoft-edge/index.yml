@@ -205,7 +205,7 @@ conceptualContent:
               url: ./web-platform/release-notes/index.md
               itemType: whats-new
 
-            - text: Site compatibility-impacting changes
+            - text: Site compatibility-impacting changes coming to Microsoft Edge
               url: ./web-platform/site-impacting-changes.md
               itemType: whats-new
 
@@ -243,6 +243,10 @@ conceptualContent:
 
             - text: Classify text with the Decisions API
               url: ./web-ai/decisions-api.md
+              itemType: how-to-guide
+
+            - text: Expose site actions to AI agents with WebMCP
+              url: ./web-ai/webmcp.md
               itemType: how-to-guide
 
             - text: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
@@ -333,7 +337,7 @@ conceptualContent:
               url: ./progressive-web-apps/landing/index.yml
               itemType: overview
 
-            - text: Overview of Progressive Web Apps
+            - text: Overview of Progressive Web Apps (PWAs)
               url: ./progressive-web-apps/index.md
               itemType: overview
 
