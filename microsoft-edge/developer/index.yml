@@ -51,7 +51,7 @@ landingContent:
           - text: Release notes for Microsoft Edge web platform
             url: ../web-platform/release-notes/index.md
 
-          - text: Site compatibility-impacting changes
+          - text: Site compatibility-impacting changes coming to Microsoft Edge
             url: ../web-platform/site-impacting-changes.md
 
           - text: Test experimental APIs and features by using origin trials
@@ -83,6 +83,9 @@ landingContent:
 
           - text: Classify text with the Decisions API
             url: ../web-ai/decisions-api.md
+
+          - text: Expose site actions to AI agents with WebMCP
+            url: ../web-ai/webmcp.md
 
           - text: Let agents inspect your site and WebView2 app with Chrome DevTools MCP
             url: ../web-ai/devtools-mcp-server.md
@@ -168,7 +171,7 @@ landingContent:
           - text: Progressive Web Apps (PWAs) documentation  # pwa landing page
             url: ../progressive-web-apps/landing/index.yml
 
-          - text: Overview of Progressive Web Apps
+          - text: Overview of Progressive Web Apps (PWAs)
             url: ../progressive-web-apps/index.md
 
       - linkListType: whats-new

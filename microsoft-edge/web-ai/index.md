@@ -1,19 +1,20 @@
 ---
 title: AI for the web
-description: AI for the web.
+description: AI web APIs for sites. Expose site actions to AI agents with WebMCP. Let agents inspect your site and WebView2 app with Chrome DevTools MCP.
 author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
 ms.subservice: devtools
-ms.date: 11/24/2026
+ms.date: 12/04/2026
 ---
 # AI for the web
 
-Microsoft Edge supports the following:
+Microsoft Edge supports the following AI features for the web:
 
-* **AI web APIs for sites** - Web APIs that you can use from the JavaScript code in your website, to run AI models.
+* **AI web APIs for sites** - Web APIs that you can use from the JavaScript code in your website, to run AI models.  See [AI web APIs for sites](ai-web-apis.md).
 
-* **WebMCP** - A web API that exposes site actions as tools for AI agents to use on behalf of end users.  See [Expose site actions to AI agents with WebMCP](./webmcp.md).
+* **Expose a site to AI agents**
+   * [Expose site actions to AI agents with WebMCP](./webmcp.md) - The WebMCP API exposes site actions as tools for AI agents to use on behalf of end users.  Use WebMCP to expose your live site to AI agents.
 
-* **DevTools for agents** - Tools that you can use to give AI agents access to your website, such as to debug the website.
+   * [Let agents inspect your site and WebView2 app with Chrome DevTools MCP](./devtools-mcp-server.md) - Use Chrome DevTools MCP to give AI agents access to your website, such as to debug the website.  Use Chrome DevTools MCP when you have implemented a site, and are asking an AI agent to test the site, locally.
