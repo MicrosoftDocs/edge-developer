@@ -6,7 +6,7 @@ ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
 ms.subservice: devtools
-ms.date: 11/13/2026
+ms.date: 12/09/2026
 ---
 <!-- Copyright Sofia Emelianova
 
@@ -183,7 +183,9 @@ To display an element's simple properties:
 
 1. Next to the **Styles** tab, click the **Properties** tab.  If the **Properties** tab isn't displayed, click the **More tabs** (![More tabs icon](./properties-images/more-tabs-icon.png)) button, and then select **Properties** from the dropdown menu.
 
-   ![Simple properties](./properties-images/simple-properties.png) _todo: there are many more simple properties in this screenshot, highlight more per [cmt](https://github.com/MicrosoftDocs/edge-developer/pull/3857/changes#paneldiscussion_r4456566052)_
+   The element's properties are listed, including simple properties:
+
+   ![Simple properties](./properties-images/simple-properties.png)
 
 
 <!-- ------------------------------ -->
@@ -204,9 +206,7 @@ To display details of a collapsible property (an object or array):
 
    Collapsible properties (objects or arrays) have an expander triangle:
 
-   ![Collapsible properties](./properties-images/collapsible-properties.png) _todo: show expanded, after expanders work_
-
-   ![Collapsible properties, in Chrome](./properties-images/collapsible-properties-chrome-temp.png) _todo: remove; upstream has this seemingly wrong png; https://developer.chrome.com/docs/devtools/dom/properties#objects-and-arrays_
+   ![Collapsible properties](./properties-images/collapsible-properties.png)
 
 1. Click the expander triangle.
 
@@ -224,21 +224,25 @@ To select the DOM tree node that corresponds to a property that has a link:
 
 1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
 
-1. In the **Simple properties** box, right-click the **I have simple properties** text box, and then select **Inspect**.
+1. In the **Properties that correspond to DOM nodes** box, right-click the text box that reads **I have a property that links to a DOM node**, and then select **Inspect**.
 
-   DevTools opens, with the **Elements** tool selected.  In the DOM tree, the element `<div class="box" id="objects">` is selected.
+   DevTools opens, with the **Elements** tool selected.  In the DOM tree, the following element is selected:
+
+   `<div class="box" id="nodes">I have a property that links to a DOM node.</div>`
 
 1. Next to the **Styles** tab, click the **Properties** tab.  If the **Properties** tab isn't displayed, click the **More tabs** (![More tabs icon](./properties-images/more-tabs-icon.png)) button, and then select **Properties** from the dropdown menu.
 
-   ![Link to the head DOM node](./properties-images/head-dom-node-link.png) _todo: show expanded, when expander works_
+   The element's properties and their values are listed, including the following element:
 
-   ![Link to the head DOM node, in Chrome](./properties-images/head-dom-node-link-chrome-temp.png) _todo: remove_
+   `myRelatedNode: h1#properties-tab-in-the-elements-tool`
 
-1. Click the expander triangle, and then click a node.
+   ![An element's property's link to a different element in the DOM](./properties-images/property-link-dom-node.png)
 
-   The relevant node is selected in the DOM tree.
+1. Click the value to the right of the of the `myRelatedNode:` property name.
 
-   _todo: update steps, after expander works_
+   In the DOM tree, the `<h1>` element is selected:
+
+   ![h1 element selected in the DOM](./properties-images/property-linked-dom-node.png)
 
 
 <!-- ------------------------------ -->
@@ -317,7 +321,7 @@ See also:
 
 <!-- ====================================================================== -->
 ## See also
-<!-- todo: all links in article -->
+<!-- all links in article -->
 
 Chrome docs:
 * [Inspect object properties](https://developer.chrome.com/docs/devtools/console/reference#inspect-object-properties) in _Console features reference_.<!--todo later: update downstream article, link to local doc, ab#65219458 -->
