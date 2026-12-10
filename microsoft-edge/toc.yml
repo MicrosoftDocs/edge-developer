@@ -608,6 +608,9 @@
                       href: ./devtools/dom/index.md
                       displayName: Elements tool
 
+                    - name: View the properties of DOM objects
+                      href: ./devtools/dom/properties.md
+
                     - name: Badges reference  # not in hub or a landing
                       href: ./devtools/elements/badges.md
                       displayName: Elements tool
