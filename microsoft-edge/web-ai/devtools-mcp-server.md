@@ -6,11 +6,11 @@ ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
 ms.subservice: devtools
-ms.date: 06/10/2026
+ms.date: 11/11/2026
 ---
 # Let agents inspect your site and WebView2 app with Chrome DevTools MCP
 
-Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2.
+Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2, by using a Model-Context-Protocol (MCP) server.
 
 **Detailed contents:**
 * [Introduction](#introduction)
@@ -19,10 +19,15 @@ Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such 
    * [Additional flags for launching Edge](#additional-flags-for-launching-edge)
    * [Executable path for each Edge channel](#executable-path-for-each-edge-channel)
 * [Auto-connect to a running Edge instance](#auto-connect-to-a-running-edge-instance)
-   * [Step 1: Enable remote debugging in Edge](#step-1-enable-remote-debugging-in-edge)
-   * [Step 2: Configure the MCP server](#step-2-configure-the-mcp-server)
-   * [Step 3: Test your setup](#step-3-test-your-setup)
-   * [User data directory for each Edge channel](#user-data-directory-for-each-edge-channel)
+   * [Option A: Start Edge with the remote debugging flag](#option-a-start-edge-with-the-remote-debugging-flag)
+      * [Step A1: Enable remote debugging in Edge](#step-a1-enable-remote-debugging-in-edge)
+      * [Step A2: Configure the MCP server](#step-a2-configure-the-mcp-server)
+      * [Step A3: Test your setup](#step-a3-test-your-setup)
+   * [Option B: Use edge://inspect to enable remote debugging](#option-b-use-edgeinspect-to-enable-remote-debugging)
+      * [Step B1: Enable remote debugging in Edge](#step-b1-enable-remote-debugging-in-edge)
+      * [Step B2: Configure the MCP server](#step-b2-configure-the-mcp-server)
+      * [Step B3: Test your setup](#step-b3-test-your-setup)
+      * [User data directory for each Edge channel](#user-data-directory-for-each-edge-channel)
 * [Auto-connect to a WebView2 instance](#auto-connect-to-a-webview2-instance)
    * [Step 1: Enable remote debugging for WebView2](#step-1-enable-remote-debugging-for-webview2)
       * [By using WebView2Utilities](#by-using-webview2utilities)
@@ -36,7 +41,7 @@ Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such 
    * [Other MCP clients, such as Claude Code, Cursor, or Gemini CLI](#other-mcp-clients-such-as-claude-code-cursor-or-gemini-cli)
 * [Troubleshooting](#troubleshooting)
    * ["Could not connect to Chrome" error with auto-connect](#could-not-connect-to-chrome-error-with-auto-connect)
-   * [Edge not found at `executablePath`](#edge-not-found-at-executablepath)
+   * [Edge not found at executablePath](#edge-not-found-at-executablepath)
    * [WebView2 won't connect](#webview2-wont-connect)
 * [See also](#see-also)
 
@@ -44,15 +49,13 @@ Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such 
 <!-- ====================================================================== -->
 ## Introduction
 
-<!-- copied to top of article: -->
-Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Copilot, Antigravity, Claude, or Cursor) control and inspect a live Chromium-based browser, including Microsoft Edge and WebView2.
-<!-- / end of copied to top of article -->
+Use Chrome DevTools MCP to give AI agents access to your website, such as to debug the website.  Use Chrome DevTools MCP when you have implemented a site, and are asking an AI agent to test the site, locally.
 
 Chrome DevTools for agents acts as a Model-Context-Protocol (MCP) server, giving your AI coding assistant access to the full power of Microsoft Edge DevTools for reliable automation, in-depth debugging, and performance analysis.
 
 The Chrome DevTools MCP server supports connecting to any Chromium-based browser, including Microsoft Edge and WebView2.  Because the server is built for the Google Chrome browser, you need to provide extra configuration to point the server at Microsoft Edge or a WebView2 instance.
 
-This guide covers three scenarios:
+This guide covers three scenarios for using the MCP server:
 
 * [Launch Edge](#launch-edge) — the MCP server starts Microsoft Edge for you.
 * [Auto-connect to a running Edge instance](#auto-connect-to-a-running-edge-instance) — you start Edge yourself and the MCP server connects to it.
@@ -212,17 +215,74 @@ Auto-connecting to an already running Edge instance is useful:
 > [!WARNING]
 > When using auto-connect, your agent inherits your active session, including logged-in accounts, cookies, and other data that's surfaced through JavaScript APIs.  This may expose Personally Identifiable Information (PII) to the agent.  Only use this mode with agents that you trust, and be careful with your prompts.
 
+To auto-connect to a running Edge instance, there are two options:
+* Option A: Start Edge with the remote debugging flag.  Use a non-default user data directory.
+* Option B: In `edge://inspect`, enable remote debugging.  Use the default user data directory.
+
+Details are below.
+
 
 <!-- ------------------------------ -->
-#### Step 1: Enable remote debugging in Edge
+#### Option A: Start Edge with the remote debugging flag
 
-There are two options:
+To auto-connect to a running Edge instance when starting Edge with the remote debugging flag, use these steps.
 
-**Option A:** Start Microsoft Edge with the remote debugging flag:
+This approach requires using a non-default user data directory.
 
-`msedge.exe --remote-debugging-port=9222`
 
-**Option B:** In the **Inspect with Edge Developer Tools** special page, enable remote debugging, as follows:
+<!-- ---------- -->
+###### Step A1: Enable remote debugging in Edge
+
+To enable remote debugging in Edge, start Microsoft Edge with the remote debugging flag, and a non-default user data directory:
+
+`msedge.exe --remote-debugging-port=9222 --user-data-dir="C:\temp\edge-debug"`
+
+
+<!-- ---------- -->
+###### Step A2: Configure the MCP server
+
+To configure the Model-Context-Protocol (MCP) server, use `--autoConnect` combined with `--user-data-dir` pointing to the directory that you specified in the previous step.  For `--user-data-dir`, use the same, non-default user data directory that you used when launching the browser.
+
+```json
+{
+  "servers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--autoConnect",
+        "--user-data-dir=C:\\temp\\edge-debug"
+      ]
+    }
+  }
+}
+```
+
+
+<!-- ---------- -->
+###### Step A3: Test your setup
+
+Make sure Microsoft Edge is running, then enter the following prompt in your Model-Context-Protocol (MCP) client:
+
+`Navigate to https://contoso.com and take a screenshot`
+
+The MCP server should connect to your running Edge instance and execute the command.
+
+
+<!-- ------------------------------ -->
+#### Option B: Use edge://inspect to enable remote debugging
+
+To auto-connect to a running Edge instance when using `edge://inspect` to enable remote debugging, use these steps.
+
+This approach requires using the default user data directory.
+
+
+<!-- ---------- -->
+###### Step B1: Enable remote debugging in Edge
+
+In the **Inspect with Edge Developer Tools** special page, enable remote debugging in your default browser, as follows:
 
 1. In a running instance of Microsoft Edge, go to `edge://inspect`.
 
@@ -237,10 +297,12 @@ There are two options:
    ![The Inspect page](./devtools-mcp-server-images/allow-remote-debugging.png)
 
 
-<!-- ------------------------------ -->
-#### Step 2: Configure the MCP server
+<!-- ---------- -->
+###### Step B2: Configure the MCP server
 
 To configure the Model-Context-Protocol (MCP) server, use `--autoConnect` combined with `--user-data-dir` pointing to your Microsoft Edge user data directory.  These examples use the Edge Stable channel.
+
+For `--user-data-dir`, use the default `user-data-dir`.  This is required, for `autoConnect` to work.
 
 ##### [Windows](#tab/windows/)
 
@@ -302,8 +364,8 @@ To configure the Model-Context-Protocol (MCP) server, use `--autoConnect` combin
 ---
 
 
-<!-- ------------------------------ -->
-#### Step 3: Test your setup
+<!-- ---------- -->
+###### Step B3: Test your setup
 
 Make sure Microsoft Edge is running, then enter the following prompt in your Model-Context-Protocol (MCP) client:
 
@@ -312,8 +374,8 @@ Make sure Microsoft Edge is running, then enter the following prompt in your Mod
 The MCP server should connect to your running Edge instance and execute the command.
 
 
-<!-- ------------------------------ -->
-#### User data directory for each Edge channel
+<!-- ---------- -->
+###### User data directory for each Edge channel
 
 Use the appropriate `--user-data-dir` value for your channel.
 
