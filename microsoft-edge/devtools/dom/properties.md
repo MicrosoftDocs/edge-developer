@@ -6,7 +6,7 @@ ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
 ms.subservice: devtools
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 ---
 <!-- Copyright Sofia Emelianova
 
@@ -28,7 +28,7 @@ ms.date: 12/09/2026
 
 Use the **Properties** tab in the **Elements** tool to browse and filter properties of DOM objects.
 
-Detailed contents:
+**Detailed contents:**
 * [Open the Properties tab](#open-the-properties-tab)
 * [Spot own properties](#spot-own-properties)
 * [Find the origin of an inherited property](#find-the-origin-of-an-inherited-property)
@@ -49,7 +49,7 @@ Detailed contents:
 
 To open the **Properties** tab in the **Elements** tool:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Open the properties tab** box, right-click the **Select me** text box, and then select **Inspect**.
 
@@ -74,7 +74,7 @@ The **Properties** tab in the **Elements** tool sorts and displays the object's 
 
 To view an element's own properties:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Spot own properties** box, right-click the **I have own properties** text box, and then select **Inspect**.
 
@@ -97,7 +97,7 @@ To find the origin of an inherited property, expand an object, then its `[[Proto
 
 To find the origin of an inherited property:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Find the origin of an inherited property** box, right-click the **size is inherited** text box, and then select **Inspect**.
 
@@ -107,7 +107,7 @@ To find the origin of an inherited property:
 
    The **Properties** tab opens, displaying properties for the element.
 
-1. Next to the `attributeStyleMap` property, click the right-pointing expander triangle:
+1. Next to the `attributeStyleMap` property, click the right-pointing expander triangle (![Expander icon](./properties-images/expander-icon.png)):
 
    ![Tracing the size property up to its getter on the prototype chain](./properties-images/find-origin-inherited-property.png)
 
@@ -124,7 +124,7 @@ To quickly find a property of an element that's selected in the DOM tree, start 
 
 To filter properties of an element that's selected in the DOM tree:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Filter properties** box, right-click the **Filter my properties** text box, and then select **Inspect**.
 
@@ -147,7 +147,7 @@ By default, the **Properties** tab doesn't show properties with `null` and `unde
 
 To display all properties of an element, including properties that have a `null` or `undefined` value:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Show all properties** box, right-click the **I have null and undefined properties** text box, and then select **Inspect**.
 
@@ -175,7 +175,7 @@ Simple properties have primitive values, such as strings, booleans, or numbers.
 
 To display an element's simple properties:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Simple properties** box, right-click the **I have simple properties** text box, and then select **Inspect**.
 
@@ -196,7 +196,7 @@ Collapsible properties have an expander button (![Expander icon](./properties-im
 
 To display details of a collapsible property (an object or array):
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Objects and arrays** box, right-click the **I have object and array properties** text box, and then select **Inspect**.
 
@@ -204,11 +204,11 @@ To display details of a collapsible property (an object or array):
 
 1. Next to the **Styles** tab, click the **Properties** tab.  If the **Properties** tab isn't displayed, click the **More tabs** (![More tabs icon](./properties-images/more-tabs-icon.png)) button, and then select **Properties** from the dropdown menu.
 
-   Collapsible properties (objects or arrays) have an expander triangle:
+   Collapsible properties (objects or arrays) have an expander triangle (![Expander icon](./properties-images/expander-icon.png)):
 
    ![Collapsible properties](./properties-images/collapsible-properties.png)
 
-1. Click the expander triangle.
+1. Click the expander triangle (![Expander icon](./properties-images/expander-icon.png)).
 
 See also:
 * [Inspect object properties](https://developer.chrome.com/docs/devtools/console/reference#inspect-object-properties) in _Console features reference_, in Chrome docs.<!--todo later: update downstream article, link to local doc, ab#65219458 -->
@@ -222,7 +222,7 @@ Properties that correspond to DOM nodes are links.  To select the relevant node 
 
 To select the DOM tree node that corresponds to a property that has a link:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Properties that correspond to DOM nodes** box, right-click the text box that reads **I have a property that links to a DOM node**, and then select **Inspect**.
 
@@ -255,7 +255,7 @@ Properties in regular font are inherited from the prototype chain.  To display i
 
 To view an element's own and inherited properties:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Own and inherited properties** box, right-click the **I have own and inherited properties** text box, and then select **Inspect**.
 
@@ -279,7 +279,7 @@ You can iterate over the enumerable properties by using a `for … in` loop or t
 
 To view an element's enumerable and non-enumerable properties:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Enumerable and non-enumerable properties** box, right-click the **I have enumerable and non-enumerable properties** text box, and then select **Inspect**.
 
@@ -303,7 +303,7 @@ Methods are indicated by _f ()_.
 
 To view an element's methods:
 
-1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo.
+1. Open a webpage, such as the [Properties tab in the Elements tool](https://microsoftedge.github.io/Demos/devtools-properties/) demo, in a new tab or window.
 
 1. In the **Methods** box, right-click the **I have a method** text box, and then select **Inspect**.
 
