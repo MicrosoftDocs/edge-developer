@@ -14,7 +14,7 @@ Release notes for Microsoft Edge WebView2 Prerelease SDK, release date: Nov. 11,
 
 [NuGet package for WebView2 SDK 1.0.4392-prerelease](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4392-prerelease)
 
-For full API compatibility, this Prerelease version of the WebView2 SDK requires the WebView2 Runtime that ships with Microsoft Edge version 159.0.4392.0 or later; see [Preview Runtime 159.0.4402.13 (Nov. 21, 2026)](../runtime/159.md).
+For full API compatibility, this Prerelease version of the WebView2 SDK requires the WebView2 Runtime that ships with Microsoft Edge version 159.0.4392.0 or later; see [Runtime 159.0.nnnn.nn (Mmm. dd, yyyy)](../runtime/159.md).
 
 **Detailed contents:**
 * [Promotions to Phase 2 (Stable in Prerelease)](#promotions-to-phase-2-stable-in-prerelease)
@@ -94,7 +94,8 @@ Use the above, new enum members along with the following, established APIs:
 <!-- ====================================================================== -->
 ## See also
 
-* [Preview Runtime 159.0.4402.13 (Nov. 21, 2026)](../runtime/159.md)
+* [Release SDK n.n.nnnn.nn, for Runtime 159 (Mmm. dd, yyyy)](./1-0-4999-99.md)
+* [Runtime 159.0.nnnn.nn (Mmm. dd, yyyy)](../runtime/159.md)
 * [Release notes for WebView2](../index.md)
    * [Release notes for the WebView2 Runtime](../runtime/index.md)
    * [Release notes for WebView2 SDKs](./index.md)
