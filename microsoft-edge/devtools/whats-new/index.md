@@ -12,11 +12,13 @@ ms.date: 08/28/2026
 
 To check out the latest features of Microsoft Edge DevTools and the Microsoft Edge DevTools extension for Microsoft Visual Studio Code and Visual Studio, read these announcements.
 
-What's new articles correspond to historical releases of Microsoft Edge, and are not updated over time.  References to "new features" and "experiments" might become outdated as new versions of Microsoft Edge are released.
+What's new articles correspond to historical releases of Microsoft Edge, and are not updated over time.  For example, references to "new features" or "experiments" might become outdated as new versions of Microsoft Edge are released.
 
 <!-- maint:
 toc.yml - add new what's new page, move a what's new page to archive
 /devtools/whats-new/index.md - add new what's new page, remove earliest what's new page -->
+* [What's new in DevTools (Microsoft Edge 158)](./158.md)
+* [What's new in DevTools (Microsoft Edge 157)](./157.md)
 * [What's new in DevTools (Microsoft Edge 156)](./156.md)
 * [What's new in DevTools (Microsoft Edge 155)](./155.md)
 * [What's new in DevTools (Microsoft Edge 154)](./154.md)
@@ -25,8 +27,6 @@ toc.yml - add new what's new page, move a what's new page to archive
 * [What's new in DevTools (Microsoft Edge 151)](./151.md)
 * [What's new in DevTools (Microsoft Edge 150)](./150.md)
 * [What's new in DevTools (Microsoft Edge 149)](./149.md)
-* [What's new in DevTools (Microsoft Edge 148)](./148.md)
-* [What's new in DevTools (Microsoft Edge 147)](./147.md)
 
 For earlier What's new pages, see **Archive** in the table of contents.
 
