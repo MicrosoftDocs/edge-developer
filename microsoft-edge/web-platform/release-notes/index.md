@@ -5,7 +5,7 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 12/10/2026
+ms.date: 01/07/2027
 ---
 # Release notes for Microsoft Edge web platform
 
@@ -16,6 +16,7 @@ To stay up-to-date and get the latest web platform features, download a preview 
 <!-- maint:
 toc.yml - add new relnotes page, move a relnotes page to archive
 /web-platform/release-notes/index.md - add new relnotes page, remove earliest relnotes page -->
+* [Microsoft Edge 160 web platform release notes (Jan. 7, 2027)](./160.md)
 * [Microsoft Edge 159 web platform release notes (Dec. 10, 2026)](./159.md)
 * [Microsoft Edge 158 web platform release notes (Nov. 19, 2026)](./158.md)
 * [Microsoft Edge 157 web platform release notes (Nov. 5, 2026)](./157.md)
@@ -25,7 +26,6 @@ toc.yml - add new relnotes page, move a relnotes page to archive
 * [Microsoft Edge 153 web platform release notes (Sep. 10, 2026)](./153.md)
 * [Microsoft Edge 152 web platform release notes (Aug. 27, 2026)](./152.md)
 * [Microsoft Edge 151 web platform release notes (Jul. 30, 2026)](./151.md)
-* [Microsoft Edge 150 web platform release notes (Jul. 2, 2026)](./150.md)
 
 For earlier release notes, see **Archive** in the table of contents.
 

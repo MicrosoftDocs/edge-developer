@@ -39,6 +39,10 @@
 
           # these are not in hub page or a landing page:
 
+        - name: Microsoft Edge 160
+          href: ./web-platform/release-notes/160.md
+          displayName: Microsoft Edge 160 web platform release notes (Jan. 7, 2027)  # page title
+
         - name: Microsoft Edge 159
           href: ./web-platform/release-notes/159.md
           displayName: Microsoft Edge 159 web platform release notes (Dec. 10, 2026)  # page title
@@ -75,13 +79,13 @@
           href: ./web-platform/release-notes/151.md
           displayName: Microsoft Edge 151 web platform release notes (Jul. 30, 2026)  # page title
 
-        - name: Microsoft Edge 150
-          href: ./web-platform/release-notes/150.md
-          displayName: Microsoft Edge 150 web platform release notes (Jul. 2, 2026)  # page title
-
         # keep 10 items above
         - name: Archive
           items:
+            - name: Microsoft Edge 150
+              href: ./web-platform/release-notes/150.md
+              displayName: Microsoft Edge 150 web platform release notes (Jul. 2, 2026)  # page title
+
             - name: Microsoft Edge 149
               href: ./web-platform/release-notes/149.md
               displayName: Microsoft Edge 149 web platform release notes (Jun. 2026)  # page title
