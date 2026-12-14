@@ -16,7 +16,7 @@ in toc.yml, add new relnotes pages, move relnotes pages to archive
 in /webview2/release-notes/sdk/index.md, add new relnotes links, remove earliest relnotes links -->
 Release notes for recent SDKs:
 * [Prerelease SDK 1.0.4438-prerelease, for Runtime 160 (Dec. 2, 2026)](./1-0-4438-prerelease.md)
-* [Release SDK n.n.nnnn.nn, for Runtime 159 (Mmm. dd, yyyy)](./1-0-4999-99.md)
+* [Release SDK 1.0.4402.50, for Runtime 159 (Dec. 8, 2026)](./1-0-4402-50.md)
 * [Prerelease SDK 1.0.4392-prerelease, for Runtime 159 (Nov. 11, 2026)](./1-0-4392-prerelease.md)
 * [Release SDK 1.0.4370.26, for Runtime 158 (Nov. 16, 2026)](./1-0-4370-26.md)
 * [Prerelease SDK 1.0.4365-prerelease, for Runtime 158 (Oct. 28, 2026)](./1-0-4365-prerelease.md)

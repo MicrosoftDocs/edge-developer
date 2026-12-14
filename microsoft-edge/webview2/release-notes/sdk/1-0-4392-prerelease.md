@@ -94,7 +94,7 @@ Use the above, new enum members along with the following, established APIs:
 <!-- ====================================================================== -->
 ## See also
 
-* [Release SDK n.n.nnnn.nn, for Runtime 159 (Mmm. dd, yyyy)](./1-0-4999-99.md)
+* [Release SDK 1.0.4402.50, for Runtime 159 (Dec. 8, 2026)](./1-0-4402-50.md)
 * [Runtime 159.0.nnnn.nn (Mmm. dd, yyyy)](../runtime/159.md)
 * [Release notes for WebView2](../index.md)
    * [Release notes for the WebView2 Runtime](../runtime/index.md)

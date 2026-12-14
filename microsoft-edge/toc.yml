@@ -1856,8 +1856,8 @@
                 - name: Prerelease SDK 1.0.4438-prerelease, for Runtime 160 (Dec. 2, 2026)
                   href: ./webview2/release-notes/sdk/1-0-4438-prerelease.md
 
-                - name: Release SDK n.n.nnnn.nn, for Runtime 159 (Mmm. dd, yyyy)
-                  href: ./webview2/release-notes/sdk/1-0-4999-99.md
+                - name: Release SDK 1.0.4402.50, for Runtime 159 (Dec. 8, 2026)
+                  href: ./webview2/release-notes/sdk/1-0-4402-50.md
                 - name: Prerelease SDK 1.0.4392-prerelease, for Runtime 159 (Nov. 11, 2026)
                   href: ./webview2/release-notes/sdk/1-0-4392-prerelease.md
 
