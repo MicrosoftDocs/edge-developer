@@ -1597,7 +1597,7 @@
                 - name: Preview Runtime 160.0.4443.8 (Dec. 10, 2026)
                   href: ./webview2/release-notes/runtime/160.md
 
-                - name: Runtime 159.0.nnnn.nn (Mmm. dd, yyyy)
+                - name: Runtime 159.0.4402.55 (Dec. 15, 2026)
                   href: ./webview2/release-notes/runtime/159.md
 
                 - name: Runtime 158.0.4370.33 (Nov. 21, 2026)
