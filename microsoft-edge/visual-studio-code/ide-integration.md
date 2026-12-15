@@ -5,7 +5,7 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 07/05/2022
+ms.date: 12/15/2026
 ---
 # Microsoft Edge IDE integration
 
@@ -54,7 +54,7 @@ See [Debug Microsoft Edge in Visual Studio Code](debugger-for-edge.md).
 <!-- ====================================================================== -->
 ## The webhint extension for Visual Studio Code
 
-Update Jul. 2026: webhint was removed in Microsoft Edge 151.
+Update Jul. 2026: webhint was removed in Microsoft Edge 151.<!-- todo -->
 
 As of Apr. 2022, the webhint extension for Visual Studio Code is no longer being maintained.  See [Microsoft Edge DevTools extension for Visual Studio Code](microsoft-edge-devtools-extension.md).
 

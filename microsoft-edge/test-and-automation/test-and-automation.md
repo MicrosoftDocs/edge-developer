@@ -6,7 +6,7 @@ ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
 ms.subservice: devtools
-ms.date: 02/02/2023
+ms.date: 12/15/2026
 ---
 # Test and automation in Microsoft Edge
 
@@ -86,7 +86,7 @@ See [Use WebDriver to automate Microsoft Edge](../webdriver/index.md).
 <!-- ====================================================================== -->
 ## webhint extension for Visual Studio Code
 
-Update Jul. 2026: webhint was removed in Microsoft Edge 151.
+Update Jul. 2026: webhint was removed in Microsoft Edge 151.<!-- todo -->
 
 Use webhint, a customizable linting tool, to improve the accessibility, performance, cross-browser compatibility, PWA compatibility, and security of your site.  The webhint extension checks your code for best practices and common errors.
 
