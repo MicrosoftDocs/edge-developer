@@ -5,7 +5,7 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 2/8/2022
+ms.date: 12/15/2026
 ---
 # Move users to Microsoft Edge from Internet Explorer
 
@@ -33,13 +33,13 @@ The following browsing data is imported:
 
 Browsing notification and prompt to import data and preferences:
 
-![Browsing notification and prompt to import data and preferences](./ie-to-microsoft-edge-redirection-images/neededge-dialog1.png)
+![Browsing notification and prompt to import data and preferences](./ie-to-microsoft-edge-redirection-images/neededge-dialog1.png) _todo: update png_
 
 If the user doesn't consent by selecting the **Always bring over my browsing data and preferences from Internet Explorer** checkbox, the user may choose **Continue browsing** to continue the browsing session.
 
 Finally, a website incompatibility banner is displayed under the Address bar for each redirection.  An example of a website incompatibility banner is displayed in following figure.
 
-![Notification about modern sites and prompt to set Microsoft Edge as default browser or explore Microsoft Edge](./ie-to-microsoft-edge-redirection-images/neededge-banner.png)
+![Notification about modern sites and prompt to set Microsoft Edge as default browser or explore Microsoft Edge](./ie-to-microsoft-edge-redirection-images/neededge-banner.png)  _todo: update incompatibility banner_
 
 The website incompatibility banner provides the following details to the user.
 
