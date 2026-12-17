@@ -10,7 +10,8 @@ ms.date: 12/15/2026
 ---
 # Moving from Legacy WebView to WebView2
 
-* [Target Audience](#target-audience)
+This article is for first-party partners moving from EdgeHTML WebView1 to WebView2.
+
 * [Recommended reading](#recommended-reading)
 * [Distributing your app - the WebView2 Runtime](#distributing-your-app---the-webview2-runtime)
 * [Mapping legacy Webview APIs to WebView2 APIs](#mapping-legacy-webview-apis-to-webview2-apis)
@@ -28,41 +29,28 @@ ms.date: 12/15/2026
 
 
 <!-- ====================================================================== -->
-## Target Audience
-
-This is a document intended for first party partners moving from EdgeHTML WebView1 to WebView2.
-
-
-<!-- ====================================================================== -->
-## Recommended reading
-
-A comprehensive set of [public documentation](https://learn.microsoft.com/en-us/microsoft-edge/webview2/landing/) is maintained and regularly updated.  If any inaccuracies or missing information are identified, please reach out to WebView2 team.  Additionally, a [GitHub feedback repository](https://github.com/MicrosoftEdge/WebView2Feedback/issues) is available for public discussion and issue reporting.
-
-Recommended public documentation to read:
-* [Main classes for WebView2: Environment, Controller, and Core](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/environment-controller-core?tabs=dotnetcsharp)
-* [Process model](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-model)
-* [Manage user data folders](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder?tabs=win32)
-* [Versioning](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/versioning)
-* [Differences between Microsoft Edge and WebView2](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/browser-features) - Generally, you should find that WebView2 supports the same features as the Edge browser (more than legacy WebView matched the legacy Edge browser), but there are differences enumerated by this document.
-* [API Reference](https://learn.microsoft.com/en-us/microsoft-edge/webview2/webview2-api-reference?tabs=dotnetcsharp)
-* [WebView2 sample apps](https://learn.microsoft.com/en-us/microsoft-edge/webview2/code-samples-links)
-
-
-<!-- ====================================================================== -->
 ## Distributing your app - the WebView2 Runtime
 
-The WebView2 SDK contains API definitions and code to help find the WebView2 Runtime install.  The WebView2 API implementation lives in the WebView2 Runtime.  This runtime is essentially the Edge browser binaries optimized for WebView2 use-cases.  The recommended way to get the WebView2 Runtime is evergreen in which one copy is installed, and it is kept always up to date with the latest features, security updates, and bug fixes.
+The WebView2 SDK contains API definitions and code to help find the WebView2 Runtime install.  The WebView2 API implementation lives in the WebView2 Runtime.  This runtime is essentially the Microsoft Edge browser binaries optimized for WebView2 use-cases.
 
-<!--
-AK:
-One important difference between WV1 and WV2 is that WV1 is a Windows component and update at the cadence of Windows.  Whereas WV2 updates more frequently with constant churn.  Though this para covers the evergreen part it, we should cover explicitly somewhere in this doc that app developers should be aware of Chromium changes and is signing up to make updates as and when Chromium has changes.
-GK:
-I do not think this might the right place for that.  It should be in our public documentation of WebView2.
--->
 
-There's also BYO in which the app ships and updates their own private copy of the WebView2 Runtime thus managing updates according to the app's schedule at the expense of using more disk space and not always having the latest security fixes.
+<!-- ---------- -->
+#### Using the Evergreen WebView2 Runtime
 
-See the [WebView2 Runtime documentation](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) for more information.
+The recommended way to get the WebView2 Runtime is Evergreen.  When using the Evergreen Runtime, a copy of the runtime is installed, and the runtime is then kept up-to-date with the latest features, security updates, and bug fixes.
+
+Update cadence of WebView1 vs. WebView2:
+* WebView1 is a Windows component, and updates at the same cadence as Windows.
+* WebView2 updates more frequently.  Stay aware of Chromium changes, and be prepared to update the app when Chromium has changes.
+
+
+<!-- ---------- -->
+#### Using the fixed-version WebView2 Runtime
+
+In the alternative, fixed-version Runtime approach, the app ships with its own own private copy of the WebView2 Runtime.  The app updates the runtime.  The app manages updates according to the app's schedule, at the expense of using more disk space, and not always having the latest security fixes.
+
+See also:
+* [Distribute your app and the WebView2 Runtime](../concepts/distribution.md)
 
 
 <!-- ====================================================================== -->
@@ -76,12 +64,38 @@ For some of these scenarios:
 <!-- ------------------------------ -->
 #### Local web content
 
-Legacy WebView has support for URI schemes `ms-appx` and `ms-appx-web` that access web content from your package, and `ms-appdata` that access web content from your app data.  WebView2 does not have direct support for these URI schemes.  Instead, you can access local content via:
+Legacy WebView has support for the following URI schemes:
+* `ms-appx` and `ms-appx-web`, which access web content from your package.
+* `ms-appdata`, which accesses web content from your app data.
 
-* **file URI scheme:*  This wasn't supported in the legacy WebView.  It works just as well in WebView2 as it does in the browser, which is to say, probably not how you'd like.  Various security restrictions prevent mixing content from http into your file URI scheme.  Instead, you probably want the next option.
-* **CoreWebView2.SetVirtualHostNameToFolderMapping:**  This lets you map a hostname you specify to a local folder.  So, mapping `app.example` to `C:\users\davris` means `https://app.example/index.html` will return `C:\users\davris\index.html`.  This lets your local content play by the same rules as normal web content.  Use a `*.example` domain to ensure you don't pick something in conflict and to avoid potential perf issues.  Speaking of perf, this mapping resolves in the networking process in chromium so it's faster than the next option.
-* **CoreWebView2.WebResourceRequested:**  Used with `CoreWebView2.AddWebResourceRequestedFilter` this event is raised whenever the webview tries to resolve a URI (and if it matches a filter).  The event lets you inspect web requests before they're sent and optionally provide your own response.  This gives you total control over the response data and headers, however it happens on the UI thread of your app process, so it's more controlled at the expense of perf (compared to the previous option).  Be sure to use minimal filters via AddWebResourceRequestedFilter to ensure you are only raising the WebResourceRqeuested event when required.
-* **Custom URI schemes:**  This allows the WebView2 app to be able to handle [CoreWebView2.WebResourceRequested](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2?view=webview2-winrt-1.0.3351.48#webresourcerequested) event for requests with the specified scheme and be able to navigate the WebView2 to the custom scheme.  For more information please visit [CoreWebView2CustomSchemeRegistration | Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2customschemeregistration?view=webview2-winrt-1.0.3351.48)
+WebView2 does not have direct support for the above URI schemes.  Instead, you can access local content via:
+
+* **The file URI scheme:**  This URI scheme wasn't supported in the legacy WebView.  This URI scheme has the same limitations in WebView2 as in the browser.  Various security restrictions prevent mixing content from `http` into your file URI scheme.  Instead, consider using the next option.
+
+* **The `CoreWebView2.SetVirtualHostNameToFolderMapping` method:**  This method lets you map a hostname that you specify to a local folder.  For example, mapping `app.example` to `C:\users\davris` means `https://app.example/index.html` will return `C:\users\davris\index.html`.  This lets your local content use the same rules as normal web content.  Use a `*.example` domain to avoid a conflict, and to avoid potential performance issues.  This mapping resolves in the networking process in Chromium, so it's faster than the next option.
+
+* **The `CoreWebView2.WebResourceRequested` event:**  Used with `CoreWebView2.AddWebResourceRequestedFilter`, this event is raised whenever the WebView tries to resolve a URI (and if it matches a filter).  The event lets you inspect web requests before they're sent, and optionally provide your own response.  This gives you full control over the response data and headers.  However, it happens on the UI thread of your app process, so it's more controlled, at the expense of performance (compared to the previous option).  Be sure to use minimal filters via `CoreWebView2.AddWebResourceRequestedFilter`, to ensure that you're only raising the `WebResourceRequested` event when required.
+
+* **Custom URI schemes:**  A custom URI scheme enables the WebView2 app to:
+
+   * Handle the `CoreWebView2.WebResourceRequested` event for requests that have the specified URI scheme.
+   * Navigate the WebView2 to the custom scheme.  See `CoreWebView2CustomSchemeRegistration`.
+
+##### [.NET/C#](#tab/dotnetcsharp)
+
+_todo: prop apis across 3 tabs_
+
+##### [WinRT/C#](#tab/winrtcsharp)
+
+* `CoreWebView2.SetVirtualHostNameToFolderMapping`
+
+* [CoreWebView2.WebResourceRequested Event](/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2#webresourcerequested)
+
+* [CoreWebView2CustomSchemeRegistration](/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_core/corewebview2customschemeregistration)
+
+##### [Win32/C++](#tab/win32cpp)
+
+---
 
 
 <!-- ------------------------------ -->
@@ -98,11 +112,19 @@ Additionally, there's `CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync`.  
 
 This gives you a chance to set up shims before any other script runs.  Since it runs before the DOM is parsed, calls to `document.getElementById` and other such DOM APIs won't give you the results you expect because the DOM tree doesn't exist yet.  You'd need to add an event handler to run your script later.
 
+##### [.NET/C#](#tab/dotnetcsharp)
+
+##### [WinRT/C#](#tab/winrtcsharp)
+
+##### [Win32/C++](#tab/win32cpp)
+
+---
+
 
 <!-- ------------------------------ -->
 #### Navigation
 
-The navigation events and methods mostly match and should be clear which to use in WebView2.  See the [navigation events](https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/navigation-events) document.
+The navigation events and methods mostly match and should be clear which to use in WebView2.  See the [navigation events](../concepts/navigation-events) document.
 
 For cases where it doesn't match up:
 
@@ -113,6 +135,14 @@ For cases where it doesn't match up:
 * **WebView1.NavigateToLocalStreamUri:** This is how legacyWebView supported custom URI schemes.  See Custom URI schemes above for more information about that in WebView2.
 * **PDF:** WebView2 supports PDF in the same manner as the Edge browser.  This is unlike WebView1 which would try to download PDFs instead of rendering them.  (Technically this would fall under the `UnviewableContentIdentified` event, but PDF comes up a lot so calling this out separately.)
 
+##### [.NET/C#](#tab/dotnetcsharp)
+
+##### [WinRT/C#](#tab/winrtcsharp)
+
+##### [Win32/C++](#tab/win32cpp)
+
+---
+
 
 <!-- ------------------------------ -->
 #### WinRT projection
@@ -122,33 +152,50 @@ For cases where it doesn't match up:
 <!-- ---------- -->
 ###### Background
 
-The EdgeHtml based WebView implemented WinRT projection in the Chakra JavaScript engine via proxy code generated as needed at runtime based on winmd files in the package or the OS.  WebView2's WinRT projection does not work in this same way.  Instead, it's closer to React Native WinRT projection, or c++/winrt.  You run a tool and provide it a list of winmd files and a list of include and exclude namespace/runtimeclass directives and it produces c++/winrt based source code that you compile into your app.
+The EdgeHTML-based WebView implemented WinRT projection in the Chakra JavaScript engine via proxy code generated as needed at runtime based on winmd files in the package or the OS.  WebView2's WinRT projection does not work in this same way.  Instead, it's closer to React Native WinRT projection, or c++/winrt.  You run a tool and provide it a list of winmd files and a list of include and exclude namespace/runtimeclass directives and it produces c++/winrt based source code that you compile into your app.
 
 
 <!-- ---------- -->
 ###### References
 
-Please follow the steps mentioned in [Call native-side WinRT code from web-side code - Microsoft Edge Developer documentation | Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/webview2/how-to/winrt-from-js?tabs=winui2%2Cwinrtcsharp) to call native-side WinRT code from JS.
+To call native-side WinRT code from JavaScript, see [Call native-side WinRT code from web-side code](../how-to/winrt-from-js.md).
+
 
 
 <!-- ------------------------------ -->
 #### Make AddHostObjectToScript act more like Chakra WinRT projection
 
-The AddHostObjectToScript feature defaults to using async and verbose proxies (you can read more about that in the [AddHostObjectToScript documentation](https://docs.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2?view=webview2-1.0.1072.54#addhostobjecttoscript)).  To make it act more like the Chakra WinRT projection you'll need to set a few properties:
+The AddHostObjectToScript feature defaults to using async and verbose proxies (you can read more about that in the [AddHostObjectToScript documentation](../reference/win32/icorewebview2?view=webview2-1.0.1072.54#addhostobjecttoscript)).  To make it act more like the Chakra WinRT projection you'll need to set a few properties:
 
 * `chrome.webview.hostObjects.option.defaultSyncProxy` Proxies may either be async or sync.  Normally we know when calling a method on a sync proxy that the result should also be a sync proxy.  But in some cases, we lose that context, like providing a reference to a function to native code and native code later calling that function.  In these cases, the proxy will be async unless this property is set.
 * `chrome.webview.hostObjects.options.forceAsyncMethodMatches` This is an array of regular expressions.  If you call a method on a sync proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array.  Setting this to [/Async$/] will make any method ending with Async be an asynchronous method call.  If an async method doesn't match here and isn't forced to be async, it will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise rather than a promise.
 * `chrome.webview.hostObjects.options.ignoreMemberNotFoundError` If you attempt to get the value of a property of proxy and the property does not exist on the corresponding native class; you will get an exception.  Unless you set this property to true in which case it will match Chakra WinRT projection behavior (and general JavaScript behavior) and return undefined with no error.
 
-NOTE: More options can be found here - [HostObjectsOptions class - Microsoft Edge Developer documentation | Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/javascript/hostobjectsoptions)
 
-Chakra WinRT projection put the WinRT namespaces directly on the root object.  AddHostObjectToScript places async root proxies on `chrome.webview.hostObjects` and sync root proxies on `chrome.webview.hostObjects.sync`.  To access them where Chakra WinRT projection code would expect, you can assign them over to the root object.  For example:
+##### [.NET/C#](#tab/dotnetcsharp)
+
+##### [WinRT/C#](#tab/winrtcsharp)
+
+##### [Win32/C++](#tab/win32cpp)
+
+---
+
+For more options, see [HostObjectsOptions class](/microsoft-edge/webview2/reference/javascript/hostobjectsoptions).
+
+Chakra WinRT projection put the WinRT namespaces directly on the root object.
+
+* `AddHostObjectToScript` places async root proxies on `chrome.webview.hostObjects`.
+* `AddHostObjectToScript` places sync root proxies on `chrome.webview.hostObjects.sync`.
+
+To access the root proxies where Chakra WinRT projection code would expect, you can assign them over to the root object.  For example:
 
 `window.Windows = chrome.webview.hostObjects.sync.Windows;`
 
-To ensure the JavaScript that sets all this up is executed before anything else, you can either add it to your JavaScript, or you can tell WebView2 to inject it for you before running any other script using the `CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync` method.
+To ensure that the JavaScript code that sets all this up is executed before any other code, you can either:
+* Add the setup JavaScript code to your JavaScript.
+* Tell WebView2 to inject the setup JavaScript code before running any other script, by using the `CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync` method.
 
-An all of the above example:
+The following example code uses all of the above techniques:
 
 ```javascript
 webView->CoreWebView2->AddScriptToExecuteOnDocumentCreatedAsync(
@@ -172,42 +219,68 @@ webView->CoreWebView2->AddScriptToExecuteOnDocumentCreatedAsync(
 <!-- ====================================================================== -->
 ## JavaScript and Web Platform differences
 
-Moving to WebView2 means you are using the chromium web platform codebase and not the EdgeHtml based web platform.  If you had previously written and run your JavaScript, HTML, CSS and so on only in the context of EdgeHtml webviews, you may be depending on EdgeHtml only behavior and APIs.  Some prominent examples:
+Moving to WebView2 means you are using the Chromium web platform codebase, rather than the EdgeHTML-based web platform.  If you had previously written and run your JavaScript, HTML, CSS and so on only in the context of EdgeHTML webviews, you may be depending on EdgeHTML-only behavior and APIs.  Some prominent examples:
 
-* `Promise.done`  This was implemented by WinJS but didn't end up in the Promise standard and isn't implemented in Chakra.  You might consider adding a shim
+* `Promise.done`:  This was implemented by WinJS but didn't end up in the Promise standard and isn't implemented in Chakra.  You might consider adding a shim, as follows:
 
-```javascript
-if (typeof Promise.prototype.done === 'undefined') {
-    console.log('Adding Promise.done method');
-    Promise.prototype.done = function() {
-        const self = arguments.length > 0 ? this.then.apply(this, arguments) : this;
-        self.then(null, rejection => { setTimeout(() => { throw rejection; }, 0); });
-    }
-}
-```
+   ```javascript
+   if (typeof Promise.prototype.done === 'undefined') {
+       console.log('Adding Promise.done method');
+       Promise.prototype.done = function() {
+           const self = arguments.length > 0 ? this.then.apply(this, arguments) : this;
+           self.then(null, rejection => { setTimeout(() => { throw rejection; }, 0); });
+       }
+   }
+   ```
+   
+* `URL.createObjectURL`:  This DOM method takes a Blob or File DOM object and produces a string containing a blob URI that resolves to the bytes in the Blob or File DOM object.  One can put a Blob containing image data into `createObjectURL`, put the resulting blob URI into an `img` tag, and the image will render.  This DOM method exists in WebView2 however WebView2 does not support the EdgeHTML specific extension of passing in a WinRT projection of a stream.  That is, in EdgeHTML you can pass in a WinRT stream to createObjectURL and get a blob URI that resolves to the bytes in the WinRT stream.  This is not supported in WebView2.  To use createObjectURL with WinRT objects, you'll need to convert your WinRT objects into a JavaScript File, Blob, MediaSource, or other object supported by the standard createObjectURL method.
 
-* `URL.createObjectURL`  This DOM method takes a Blob or File DOM object and produces a string containing a blob URI that resolves to the bytes in the Blob or File DOM object.  One can put a Blob containing image data into createObjectURL, put the resulting blob URI into an img tag, and the image will render.  This DOM method exists in WebView2 however WebView2 does not support the EdgeHtml specific extension of passing in a WinRT projection of a stream.  That is, in EdgeHtml you can pass in a WinRT stream to createObjectURL and get a blob URI that resolves to the bytes in the WinRT stream.  This is not supported in WebView2.  To use createObjectURL with WinRT objects, you'll need to convert your WinRT objects into a JavaScript File, Blob, MediaSource, or other object supported by the standard createObjectURL method.
-* `MSStream`, `MSFile`  These are DOM types that represent WinRT streams and files that do not exist in WebView2.
-* Scrollbar customization: The default for `-ms-overflow-style` in EdgeHtml WebView was `-ms-autohiding-scrollbar` which made the scrollbar act like a UWP app's scrollbars when the end user used touch input, and like a Win32 app's scrollbars when the end user used mouse input.  These two things do not exist in chromium.  WebView2 supports the following CSS scrollbar customizations [webkit-scrollbar](https://developer.mozilla.org/en-US/docs/Web/CSS/::-webkit-scrollbar), [scrollbar-color](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color), and [scrollbar-width](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width) which do not directly support the same behavior as `-ms-autohiding-scrollbar`.
+* `MSStream`, `MSFile`:  These are DOM types that represent WinRT streams and files that do not exist in WebView2.
 
-There is a long tail of other differences between chromium and EdgeHtml that you may run into.  If you find an interesting or common one please let the WebView2 team know.
+* Scrollbar customization: The default for `-ms-overflow-style` in EdgeHTML WebView was `-ms-autohiding-scrollbar`, which made the scrollbar act like a _UWP_ app's scrollbars when the end user used _touch_ input, and act like a _Win32_ app's scrollbars when the end user used _mouse_ input.  These scrollbars don't exist in Chromium.  WebView2 supports the following CSS scrollbar customizations:
+
+   * [webkit-scrollbar](https://developer.mozilla.org/docs/Web/CSS/::-webkit-scrollbar)
+   * [scrollbar-color](https://developer.mozilla.org/docs/Web/CSS/scrollbar-color)
+   * [scrollbar-width](https://developer.mozilla.org/docs/Web/CSS/scrollbar-width)
+
+   The above three items don't directly support the same behavior as `-ms-autohiding-scrollbar`.
+
+There are other differences between Chromium and EdgeHTML that you may run into.  If you find an interesting or commonplace difference, please let the WebView2 team know.
 
 
 <!-- ====================================================================== -->
 ## Storage
 
-WebView2 apps use UDF (User data folder) to store browser data, such as cookies, permissions, and cached resources.  Plan for migration of cookies/localStorage/IndexedDB etc. if you depend on EdgeHTML's store.  Refer [Manage user data folders](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder?tabs=win32) for more details.
+WebView2 apps use user data folders (UDFs) to store browser data, such as cookies, permissions, and cached resources.  Plan for migration of cookies/localStorage/IndexedDB etc. if you depend on EdgeHTML's store.  See [Manage user data folders](../concepts/user-data-folder.md).
 
 
 <!-- ====================================================================== -->
 ## Policy and enterprise
 
-Refer [Microsoft Edge WebView2 - Policies](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies?utm_source=chatgpt.com) to set up policies to configure how WebView2 runs in your organization.
+Refer [Microsoft Edge WebView2 - Policies](/deployedge/microsoft-edge-webview-policies) to set up policies to configure how WebView2 runs in your organization.
 
 
 <!-- ====================================================================== -->
 ## Diagnosing wv2winrt issues
 
-If you add the --verbose flag to wv2winrt you'll see much more information from wv2winrt about what files its examining, what types its wrapping and why.  You can turn this on by adding the following to your proj file:
+If you add the `--verbose` flag to wv2winrt, wv2winrt provides more information about what files it's examining, what types it's wrapping, and why.  To turn on the `--verbose` flag, add the following code to your project (`.proj`) file:
 
 `<WV2WinRTAdditionalParameters>--verbose</WV2WinRTAdditionalParameters>`
+
+
+<!-- ====================================================================== -->
+## See also
+
+* [WebView2 documentation](../landing/index.yml)
+* [Distribute your app and the WebView2 Runtime](../concepts/distribution.md)
+* [Main classes for WebView2: Environment, Controller, and Core](../concepts/environment-controller-core)
+* [Process model](../concepts/process-model)
+* [Manage user data folders](../concepts/user-data-folder)
+* [Versioning](../concepts/versioning)
+* [Differences between Microsoft Edge and WebView2](../concepts/browser-features) - Generally, WebView2 supports the same features as the Microsoft Edge browser (more than legacy WebView matched the legacy EdgeHTML-based browser), but there are differences, enumerated here.
+* [API Reference](/microsoft-edge/webview2/webview2-api-reference)
+* [WebView2 sample apps](../samples/index.md)
+* [Contact the WebView2 team](../contact.md) - If any inaccuracies or missing information are identified, please reach out to WebView2 team.
+
+GitHub:
+* [GitHub feedback repository](https://github.com/MicrosoftEdge/WebView2Feedback/issues) - for public discussion and issue reporting.
