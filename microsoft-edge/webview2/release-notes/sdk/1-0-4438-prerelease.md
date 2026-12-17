@@ -132,7 +132,7 @@ Previous phase: [Diagnostic Monitor API](./1-0-4181-prerelease.md#diagnostic-mon
 <!-- ====================================================================== -->
 ## Bug fixes
 
-* Fixed an issue where joining or recreating a shared WebView2 cluster environment could fail across runtime updates or browser shutdown.<!-- runtime & sdk -->
+* Fixed an issue where joining or recreating a shared WebView2 cluster environment could fail across runtime updates or browser shutdown.
 
 
 <!-- ====================================================================== -->
