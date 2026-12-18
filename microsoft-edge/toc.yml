@@ -2693,6 +2693,9 @@
         - name: Edge-specific web development tips
           href: ./web-platform/web-platform.md
 
+        - name: Prepare your website for post-quantum cryptography in Microsoft Edge
+          href: ./web-platform/post-quantum-cryptography.md
+
         - name: Move users to Microsoft Edge from Internet Explorer
           href: ./web-platform/ie-to-microsoft-edge-redirection.md
 
