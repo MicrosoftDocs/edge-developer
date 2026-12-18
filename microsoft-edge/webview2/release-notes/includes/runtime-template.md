@@ -29,4 +29,4 @@ In addition to the following WebView2 Runtime improvements, you can also use the
 * [Release notes for WebView2](../index.md)
    * [Release notes for the WebView2 Runtime](./index.md)
    * [Release notes for WebView2 SDKs](../sdk/index.md)
-* [Microsoft Edge nnn web platform release notes (Mmm. yyyy)] (../../../web-platform/release-notes/nnn.md)
+* [Microsoft Edge nnn web platform release notes (Mmm. dd, yyyy)] (../../../web-platform/release-notes/nnn.md)
