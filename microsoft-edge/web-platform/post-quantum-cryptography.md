@@ -9,7 +9,7 @@ ms.date: 12/18/2026
 ---
 # Prepare your website for post-quantum cryptography in Microsoft Edge
 
-Check your website's certificate chain before March 15, 2027.  If a publicly trusted certification authority (CA) in the chain uses an ECDSA P-256 key, replace the chain before that date.  The certificate trust change also applies to apps that use Microsoft Edge WebView2.
+Check your website's certificate chain before Mar. 15, 2027.  If a publicly trusted certification authority (CA) in the chain uses an ECDSA P-256 key, replace the chain before that date.  The certificate trust change also applies to apps that use Microsoft Edge WebView2.
 
 Microsoft Edge already uses hybrid post-quantum key exchange by default when connecting to websites that support it.  The certificate trust change is a separate step in the move to post-quantum cryptography.
 
@@ -19,7 +19,7 @@ This article is for website owners and web developers.  If you're an IT admin wh
 <!-- ====================================================================== -->
 ## Upcoming changes to certificate trust
 
-By March 15, 2027, Microsoft Edge plans to stop trusting website certificates if any CA certificate in the publicly trusted chain has an ECDSA P-256 public key.  Users who visit an affected website will see a full-page certificate warning.
+By Mar. 15, 2027, Microsoft Edge plans to stop trusting website certificates if any CA certificate in the publicly trusted chain has an ECDSA P-256 public key.  Users who visit an affected website will see a full-page certificate warning.
 
 Check both the intermediate CA certificates and the root CA certificate.  This change doesn't require you to replace an ECDSA P-256 key in your website's own certificate, but Microsoft recommends replacing that key when you update the chain.
 
@@ -33,7 +33,7 @@ To check the certificate chain that Microsoft Edge uses for your website:
 
 1. On the **Activity Bar**, select **Security**.  If **Security** isn't visible, select it from **More Tools**.
 
-1. In the **Security Overview**, select **View certificate**.  The **Certificate Viewer** opens.
+1. In the **Security overview** page, click the **View certificate** button.  The **Certificate Viewer** opens.
 
 1. On the **Details** tab, select each intermediate CA certificate and the root CA certificate in the certificate hierarchy.  Check whether its public key uses the P-256 curve, also known as `secp256r1` or `prime256v1`.
 
@@ -45,9 +45,9 @@ To check the certificate chain that Microsoft Edge uses for your website:
 <!-- ====================================================================== -->
 ## Update your website's certificate chain
 
-If a publicly trusted CA certificate in the chain uses an ECDSA P-256 key, update the chain before March 15, 2027:
+If a publicly trusted CA certificate in the chain uses an ECDSA P-256 key, update the chain before Mar. 15, 2027:
 
-1. Ask your CA or hosting provider for a replacement website certificate with no ECDSA P-256 CA keys in its chain.  Microsoft recommends choosing a CA that complies with [CNSA 1.0](https://www.rfc-editor.org/rfc/rfc9151).
+1. Ask your CA or hosting provider for a replacement website certificate with no ECDSA P-256 CA keys in its chain.  Microsoft recommends choosing a CA that complies with CNSA 1.0; see [RFC 9151: Commercial National Security Algorithm (CNSA) Suite Profile for TLS and DTLS 1.2 and 1.3](https://www.rfc-editor.org/rfc/rfc9151).
 
 1. Install the replacement certificate and any required intermediate certificates where your site terminates TLS, such as on a web server, load balancer, or CDN.
 
@@ -60,11 +60,11 @@ If a publicly trusted CA certificate in the chain uses an ECDSA P-256 key, updat
 ## Enable post-quantum key exchange
 
 Hybrid post-quantum key exchange helps protect HTTPS traffic that an attacker might record now and try to decrypt later.
-Configure your web server or TLS termination service to support the [X25519MLKEM768](https://www.rfc-editor.org/info/rfc10024) hybrid key exchange group for TLS 1.3.
+Configure your web server or TLS termination service to support the X25519MLKEM768 hybrid key exchange group for TLS 1.3; see [RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/info/rfc10024).
 
 To check which group Microsoft Edge negotiated:
 
-1. In the **Security** tool, select your site's origin.
+1. In DevTools, in the **Security** tool, under **Secure origins** in the tree on the left, select your site's origin.
 
 1. Under **Connection**, check whether **Key exchange** shows `X25519MLKEM768`.  You can also use TLS diagnostics from your server or hosting provider to check the negotiated group.
 
@@ -74,7 +74,7 @@ To check which group Microsoft Edge negotiated:
 
 Hybrid key exchange protects the confidentiality of a connection.  Post-quantum authentication helps verify the identity of a website.
 
-Microsoft is working with CAs and the Microsoft Trusted Root Program to add support for [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) in early 2027.  See [Microsoft Edge release notes for Stable Channel](/deployedge/microsoft-edge-relnote-stable-channel) for updates.
+Microsoft is working with CAs and the Microsoft Trusted Root Program to add support for [Merkle Tree Certificates](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) in early 2027.  For updates, see [Microsoft Edge release notes for Stable and Extended Stable Channels](/deployedge/microsoft-edge-relnote-stable-channel).
 
 
 <!-- ====================================================================== -->
