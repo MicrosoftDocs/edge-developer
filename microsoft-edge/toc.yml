@@ -2646,6 +2646,9 @@
                 - name: WebView
                   uid: 'WebView2Script!WebView:class'
 # -----------------------------------------------------------------------------
+        - name: Migrate from legacy EdgeHTML WebView to WebView2
+          href: ./webview2/how-to/edgehtml-webview.md
+
         - name: WebView2 end-user FAQ
           href: ./webview2/concepts/end-user-faq.md
 
