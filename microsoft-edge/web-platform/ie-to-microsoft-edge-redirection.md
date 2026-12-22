@@ -5,7 +5,7 @@ author: MSEdgeTeam
 ms.author: msedgedevrel
 ms.topic: article
 ms.service: microsoft-edge
-ms.date: 2/8/2022
+ms.date: 12/22/2026
 ---
 # Move users to Microsoft Edge from Internet Explorer
 
@@ -31,29 +31,28 @@ The following browsing data is imported:
 * Cookies
 * The Home Page
 
-Browsing notification and prompt to import data and preferences:
+The browsing notification and prompt to import data and preferences:
 
 ![Browsing notification and prompt to import data and preferences](./ie-to-microsoft-edge-redirection-images/neededge-dialog1.png)
 
-If the user doesn't consent by selecting the **Always bring over my browsing data and preferences from Internet Explorer** checkbox, the user may choose **Continue browsing** to continue the browsing session.
+If the user doesn't consent by selecting the **Avoid interruptions by bringing my browsing data and preferences from Internet Explorer whenever this happens** checkbox, the user can click the **Continue browsing** button to continue the browsing session.
 
-Finally, a website incompatibility banner is displayed under the Address bar for each redirection.  An example of a website incompatibility banner is displayed in following figure.
+Finally, a website incompatibility banner is displayed under the Address bar for each redirection.  An example of a website incompatibility banner is displayed in following figure:
 
 ![Notification about modern sites and prompt to set Microsoft Edge as default browser or explore Microsoft Edge](./ie-to-microsoft-edge-redirection-images/neededge-banner.png)
 
-The website incompatibility banner provides the following details to the user.
+The website incompatibility banner provides the following details to the user:
 
 * Recommends that the user to switch to Microsoft Edge.
 * Offers to set Microsoft Edge as the default browser.
 * Gives the user the option to explore Microsoft Edge.
 
-When a website is redirected from Internet Explorer to Microsoft Edge, one of the following actions occurs.
+When a website is redirected from Internet Explorer to Microsoft Edge, one of the following actions occurs:
 
 * If the active Internet Explorer tab had no prior content, it is closed.
 * If the active Internet Explorer tab had prior content, it navigates to the [Microsoft support page that explains why the website was redirected to Microsoft Edge](https://support.microsoft.com/office/the-website-you-were-trying-to-reach-doesn-t-work-with-internet-explorer-8f5fc675-cd47-414c-9535-12821ddfc554).
 
-> [!NOTE]
-> After a redirection, users may continue to use Internet Explorer for websites that aren't on the Internet Explorer compatibility list.
+After a redirection, users may continue to use Internet Explorer for websites that aren't on the Internet Explorer compatibility list.
 
 
 <!-- ====================================================================== -->
@@ -61,7 +60,7 @@ When a website is redirected from Internet Explorer to Microso
 
 The Internet Explorer compatibility list is an XML file on [microsoft.com](https://www.microsoft.com).  The list is regularly updated in response to user and website developer requests to have websites added or removed.  Updates to the list are automatically downloaded to user machines.
 
-Email the following information to [ietoedge@microsoft.com](mailto:ietoedge@microsoft.com) for your website to be added or removed from the Internet Explorer compatibility list.
+To request that your public website be added to or removed from the Internet Explorer compatibility list, email the following information to [ietoedge@microsoft.com](mailto:ietoedge@microsoft.com):
 
 * Owner name
 * Corporate title
@@ -70,7 +69,6 @@ Email the following information to [ietoedge@microsoft.com](mailto:ietoedge@micr
 * Street address
 * Website address
 
-The Internet Explorer compatibility list is usually updated within a week. If you experience wait times greater than one week, we may be working through an outage.
+The Internet Explorer compatibility list is usually updated within a week.  If you experience wait times greater than one week, the team might be working through an outage.
 
-> [!NOTE]
-> The Internet Explorer compatibility list is designed to work with public sites only.
+The Internet Explorer compatibility list is designed to work with public sites only.
