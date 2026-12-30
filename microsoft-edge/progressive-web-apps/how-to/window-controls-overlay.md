@@ -81,6 +81,8 @@ The `env()` CSS function takes a second parameter that's useful for defining the
 <!-- ====================================================================== -->
 ## Make a region a drag handle for the window
 
+_todo: this property is being removed and instead, developers should use the new window-drag property_
+
 When the title bar is hidden, only the system-critical window controls remain visible (the **Maximize**, **Minimize**, **Close**, and **App Info** icons).  This means that there is very little space available for users to move the application window around.
 
 You can use the `app-region` CSS property to offer more ways for users to drag the app.  For example, if your app has its own titlebar, you can turn its titlebar into a window drag handle:
